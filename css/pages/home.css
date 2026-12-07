@@ -114,7 +114,7 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-full);
-  background: var(--gold);
+  background: var(--text-accent);
   color: var(--white);
   font-weight: 700;
   margin-bottom: var(--space-md);
@@ -233,6 +233,15 @@
 
 .service-card.featured .kit-tier-desc {
   color: rgb(255 255 255 / 72%);
+}
+
+.service-card.featured .service-price {
+  color: var(--text-on-dark);
+  border-top-color: rgb(255 255 255 / 18%);
+}
+
+.service-card.featured .service-price strong {
+  color: var(--blue-light);
 }
 
 .service-card.featured .service-link {

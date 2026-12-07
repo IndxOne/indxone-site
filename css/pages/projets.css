@@ -3,7 +3,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--text-accent);
   margin-bottom: 0.8rem;
 }
 
@@ -92,7 +92,7 @@
 }
 
 .project-kicker {
-  color: var(--gold) !important;
+  color: var(--text-accent) !important;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;

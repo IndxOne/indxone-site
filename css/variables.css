@@ -22,7 +22,7 @@
   --blue-mid: #2A86A3;
   --blue-light: #75BCD0;
 
-  --green: #4E856B;
+  --green: #3F7259;
   --green-light: #77AE8E;
   --green-lighter: #CDE3D6;
 
@@ -55,6 +55,27 @@
   --gradient-blue-light: var(--blue-light);
   --gradient-gold: var(--gold-lighter);
   --gradient-green: var(--green-lighter);
+
+
+  /* === SITE-02A : jetons sémantiques (voir docs/site-02/SITE-02A-tokens.md) === */
+  /* Texte accent AA (≥4.5:1 sur --bone, --white, --peach-tint) */
+  --text-accent: #A24A27;
+  --text-green: #3F7259;
+  /* Texte secondaire sur fond sombre (≥4.5:1 sur --ink) */
+  --text-on-dark: #B7C2CA;
+  --text-on-dark-strong: #F7F1E8;
+  /* Fond badge vert (blanc dessus ≥4.5:1) */
+  --badge-green-bg: #3F7259;
+  /* Effet glass maîtrisé : fallback opaque, flou uniquement si supporté */
+  --glass-bg: rgba(247, 241, 232, 0.94);
+  --glass-blur: 14px;
+  --glass-border: rgba(23, 34, 43, 0.08);
+  /* Focus visible, mouvement, élévation */
+  --focus-ring: 0 0 0 3px rgba(162, 74, 39, 0.45);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-base: 200ms;
+  --duration-slow: 400ms;
+  --container-max: 1180px;
 
   --font-primary: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-secondary: 'DM Serif Display', Georgia, 'Times New Roman', serif;
