@@ -115,3 +115,18 @@ Causes principales : feuille Google Fonts bloquant le rendu (~800 ms) ; contrast
 ## 11. Recommandation SITE-02
 
 **GO conditionnel.** Conditions : (a) décision humaine sur la source unique de déploiement (A1) ; (b) rejeu des contrôles sur Node 24 ; (c) périmètre SITE-02 limité à l'architecture Conseil / Studio, sans reprise de #10 ni du texte Diagnostic SI de #14 ; (d) reprise ciblée des tests de mise en page de #20 comme garde-fou ; (e) correction des contrastes et du chargement des polices rattachée à SITE-02 ou à un lot qualité distinct. SITE-02 n'est pas démarré.
+
+## 12. Mesures du Preview Netlify (PR #29, commit `23a0cf7`)
+
+URL : `https://deploy-preview-29--indxone.netlify.app` (en-tête `x-robots-tag: noindex`). Mêmes scripts qu'en §7, formulaires non utilisés.
+
+| Mesure | Résultat |
+|---|---|
+| Statut HTTP | 200 sur 32 chargements |
+| Débordement horizontal | 0 sur 32 |
+| Liens vérifiés | 0 en erreur |
+| Erreurs console | 1 type, sur 32 chargements : « Framing app.netlify.com violates CSP `default-src 'self'` ». Elle vient du bandeau de collaboration que Netlify injecte dans les Previews, pas du site ; absente en production. |
+| Clavier | lien d'évitement présent partout ; moins d'arrêts de tabulation relevés sur les pages secondaires (15 à 20 contre 24), car les éléments injectés par Netlify perturbent le décompte. Non comparable à la production. |
+| CI Netlify | règles de redirection et d'en-têtes : succès ; « Pages changed » : neutre (seuls des fichiers `docs/` changent) |
+
+Conclusion : le Preview est équivalent à la production pour le contenu servi ; le diff de la PR ne contient que des fichiers `docs/`.
