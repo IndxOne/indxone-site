@@ -38,7 +38,7 @@ Note : `package.json` est un fichier d'exécution. La PR d'alignement relève do
 
 ## 4. Protection de `main` (action humaine, droit d'administration du dépôt)
 
-État actuel mesuré : `protected = false`.
+État mesuré avant intervention : `protected = false`. **Appliquée le 2026-12-07 par le propriétaire avec la commande ci-dessous (voie protection classique, pas ruleset) ; relue par l'API : `protected = true`, contrôle `checks` (application `15368`), `strict`, 0 approbation, force push et suppression interdits, résolution des conversations requise, `enforce_admins` à `false`.** La vérification par `rules/branches/main` renvoie `[]` : normal, cet endpoint ne liste que les rulesets.
 
 Pré-requis : le nom du contrôle est celui du job du workflow `Site checks` : **`checks`** (confirmé par l'API des check-runs, application `github-actions`, id d'application `15368`). Le workflow se déclenche sur `pull_request` et sur `push` vers `main`, donc le contrôle est publié sur chaque PR.
 
@@ -109,5 +109,5 @@ Les copies de `docs/gates/reuse/` restent la référence de lecture même sans l
 ## 8. Blocages résiduels
 
 - Lecture GitLab : droits GitLab nécessaires, non disponibles ici.
-- Protection de `main` : droit d'administration GitHub, non utilisé (consigne).
+- Protection de `main` : levée (appliquée par le propriétaire). À renforcer plus tard : `enforce_admins` et approbation obligatoire si un second mainteneur arrive.
 - PR d'alignement (`package.json`, `.gitlab-ci.yml`) : autorisation distincte requise.
