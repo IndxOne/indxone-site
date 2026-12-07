@@ -8,18 +8,19 @@ Compléments : [baseline](SITE-01-baseline.md), [matrice de réconciliation](SIT
 
 | Sujet | Résultat |
 |---|---|
-| Qualité technique de main | Bonne : lint CSS, lint HTML, 55 tests unitaires, build, 118 tests navigateur passent. |
+| Qualité technique de main | Bonne. Rejoué sur **Node 24 en CI** (run `47821870584`, SHA `3044119`) : `npm ci`, lint, 55 tests unitaires, build, 118 tests navigateur passent. Même résultat sur Node 22 en local. |
 | Production | `indxone.com` sert `c6ddfb9`, identique à main. Sans erreur console, sans débordement horizontal (8 pages × 4 largeurs). |
-| Discordance de source de déploiement | **Confirmée.** README, `package.json` et `.gitlab-ci.yml` désignent GitLab ; Netlify déploie en réalité depuis GitHub `IndxOne/indxone-site`, branche `main`. |
-| PR ouvertes | 5, toutes obsolètes ou quasi intégrées. Un seul résidu à valeur : tests de mise en page de #20. |
-| Dépendances | 17 vulnérabilités signalées (14 modérées, 3 hautes), toutes dans l'outillage de build et de test, aucune en production. Correctifs = montées majeures, non appliquées. |
+| Discordance de source de déploiement | **Confirmée, décision prise : GitHub seul.** README, `package.json` et `.gitlab-ci.yml` désignent GitLab ; Netlify déploie depuis GitHub `main` depuis le 2026-10-07 au plus tard. Alignement préparé dans [SITE-01-GOV-plan.md](SITE-01-GOV-plan.md). |
+| PR ouvertes | 5, obsolètes ou quasi intégrées comme PR. Éléments à conserver : tests de mise en page de #20 et hiérarchie d'accueil de #10 ([SITE-01-reusable-assets.md](SITE-01-reusable-assets.md)). |
+| Dépendances | 17 vulnérabilités signalées (14 modérées, 3 hautes), toutes dans l'outillage. **`npm audit --omit=dev` : 0 vulnérabilité** (seule dépendance d'exécution : `@netlify/blobs`). Correctifs = montées majeures, non appliquées. |
 | Accessibilité | Lighthouse accessibilité 95 à 96 : contrastes insuffisants (orange `#c8603a`). Navigation clavier et lien d'évitement présents. |
 | Performance mobile | Accueil 89 (LCP 3,0 s), produits 91, votre-idée 92, collectivités 99, projets 100. |
-| Recommandation SITE-02 | **GO conditionnel** (voir §9). |
+| Branche `main` GitHub | **Non protégée** (`protected=false`) : à protéger avant de s'appuyer sur elle comme source unique ([SITE-01-GOV-plan.md](SITE-01-GOV-plan.md) §4). |
+| Recommandation SITE-02 | **GO conditionnel** (voir §11). |
 
 ## 2. Environnement d'exécution et écart
 
-Exigence du projet : Node 24, npm 11. Environnement d'audit : Node 22.23.5, npm 10.9.9. Conséquence : 5 avertissements `EBADENGINE` à `npm ci`. Tous les contrôles ont réussi malgré cet écart ; ils devront être rejoués sur Node 24 (CI GitHub « Site checks », CI GitLab, Netlify `NODE_VERSION = 24`) avant toute décision de fusion.
+Exigence du projet : Node 24, npm 11. Environnement d'audit : Node 22.23.5, npm 10.9.9. Conséquence : 5 avertissements `EBADENGINE` à `npm ci`. Tous les contrôles ont réussi malgré cet écart. Ils ont été rejoués sur **Node 24** par la CI GitHub (§3 bis), ce qui lève cet écart pour les contrôles de la CI.
 
 ## 3. Résultats des contrôles (exécutés, non supposés)
 
@@ -33,12 +34,28 @@ Exigence du projet : Node 24, npm 11. Environnement d'audit : Node 22.23.5, npm 
 | Tests navigateur | `npx playwright test --trace off` | 118 passés (57,8 s), 0 échec |
 | Audit dépendances | `npm audit` (sans correction) | 0 critique, 3 hautes, 14 modérées, 17 au total |
 
+### 3 bis. Preuve CI sous Node 24
+
+Workflow `Site checks` (`.github/workflows/`), run [`47821870584`](https://github.com/IndxOne/indxone-site/actions/runs/47821870584), SHA `3044119`, `actions/setup-node` avec `node-version: 24`.
+
+| Étape CI | Résultat |
+|---|---|
+| `npm ci` | succès ; journal : « 17 vulnerabilities (14 moderate, 3 high) », identique au local |
+| `npm run lint` (= `lint:css` puis `lint:html`) | succès |
+| `npm run test:unit` | 5 fichiers, 55 tests passés |
+| `npm run build` | succès |
+| `npx playwright install --with-deps chromium` puis `npm run test:e2e` | 118 passés (52,0 s) |
+
+Réserve : la CI n'exécute ni `format:check` ni `lint:dist`. Aucun contrôle de cette PR ne les couvre. Le `npm audit` est signalé dans les journaux mais ne fait pas échouer la CI.
+
 Note : les tests d'envoi de `/votre-idee` simulent l'API (`POST /api/submit-idee` répond 501 sur le serveur statique local, comportement attendu des tests). Aucun envoi réel.
 
 ## 4. Dépendances
 
 Hautes : `vite`, `source-map-js`, `ws` (transitives, via `vitest`). Modérées : `vitest`, `@vitest/mocker`, `stylelint` et ses dépendances (`file-entry-cache`, `flat-cache`, `rimraf`, `glob`), `@fullhuman/postcss-purgecss` et `purgecss`, `postcss-selector-parser`, `fast-uri`, `terser`.
-Correctifs proposés par `npm audit` : `stylelint@18.2.0`, `stylelint-config-standard@41.1.0`, `@fullhuman/postcss-purgecss@9.1.0` (majeurs). Aucun n'a été appliqué (consigne). Risque : outillage de développement et de CI uniquement ; le code livré est statique. À traiter dans un lot dédié avec test de non-régression du build.
+Correctifs proposés par `npm audit` : `stylelint@18.2.0`, `stylelint-config-standard@41.1.0`, `@fullhuman/postcss-purgecss@9.1.0` (majeurs). Aucun n'a été appliqué (consigne).
+
+Preuve de périmètre : `npm audit --omit=dev` renvoie **0 vulnérabilité** (info 0, faible 0, modérée 0, haute 0, critique 0). La seule dépendance d'exécution est `@netlify/blobs`, importée par les fonctions avec `node:crypto` et le module partagé. `vite` (haute) vient de `vitest`, `source-map-js` (haute) de `postcss`, `cssnano` et `stylelint`, `ws` (haute) de `jsdom`. Risque réel : chaîne d'approvisionnement du poste de développement et de la CI ; surface publique non concernée. À traiter dans un lot dédié avec test de non-régression du build.
 
 ## 5. Source de déploiement
 
@@ -49,7 +66,17 @@ Correctifs proposés par `npm audit` : `stylelint@18.2.0`, `stylelint-config-sta
 | `.gitlab-ci.yml` | lint, tests, build sur Node 24 |
 | Netlify (API, site `indxone`, id `541e0fea…`) | dépôt `github.com/IndxOne/indxone-site`, fournisseur `github`, branche `main`, déploiement publié `c6ddfb9` |
 
-Conclusion : la production suit GitHub. La documentation est périmée. Risque : un push GitLab ne déclenche rien ; des correctifs consignés côté GitLab pourraient ne jamais être publiés. À faire : décision humaine sur la source unique, puis alignement README, `package.json` et pipeline. Note : le site `cv-indxone` est, lui, bien relié à GitLab, ce qui entretient la confusion.
+Conclusion : la production suit GitHub. La documentation est périmée.
+
+**Historique (API Netlify, 100 derniers déploiements du site `indxone`).** Les 11 plus anciens (2026-10-03) sont des déploiements de prévisualisation par API, sans lien de commit. Les 89 suivants, du 2026-10-07 au 2026-12-07, portent tous un lien `github.com/IndxOne/indxone-site/commit/…`, dont les 9 déploiements de production. Aucun ne pointe vers GitLab. Le dernier déploiement lié à GitLab est donc antérieur au 2026-10-07 ou hors de la fenêtre lue. `docs/audits/SEO-002A.1.md` indique déjà que les remarques GitLab « ne décrivent plus cette configuration ».
+
+**GitLab (`gitlab.com/indxone-group/indxone-site`).** L'interface répond par une redirection (302) et l'API publique par `404 Project Not Found` : dépôt privé ou supprimé, **non lisible depuis cet environnement**. Je n'ai donc pas pu lire ses commits, ni ses réglages de miroir.
+
+**Synchronisation vers GitHub : indices, sans preuve définitive.**
+- GitHub : `mirror_url = null` (champ des miroirs en tirage uniquement, il ne couvre pas un miroir en poussée depuis GitLab).
+- Les 8 derniers commits de `main` ont pour committer `GitHub` ou l'auteur lui-même ; les fusions récentes sont des PR GitHub (#18, #19, #26, #28). Un miroir en poussée depuis GitLab produirait des commits de GitLab, sans PR GitHub.
+- Les webhooks du dépôt GitHub ne sont pas lisibles via le proxy (`Access … not permitted`).
+- Conclusion : aucune synchronisation active observée côté GitHub ; **à confirmer côté GitLab** (Réglages > Dépôt > Miroirs de dépôts) avant d'archiver GitLab. Procédure dans [SITE-01-GOV-plan.md](SITE-01-GOV-plan.md) §2.
 
 ## 6. Contrat des formulaires
 
@@ -88,15 +115,19 @@ Causes principales : feuille Google Fonts bloquant le rendu (~800 ms) ; contrast
 
 | # | Constat | Gravité | Recommandation |
 |---|---|---|---|
-| A1 | Source de déploiement documentée (GitLab) ≠ réelle (GitHub) | Élevée | Décider la source unique, corriger README, `package.json`, pipeline. |
-| A2 | Node 22 utilisé pour l'audit, Node 24 exigé | Moyenne | Rejouer sur Node 24 en CI avant fusion. |
+| A1 | Source de déploiement documentée (GitLab) ≠ réelle (GitHub) | Élevée | Décision prise : GitHub seul. Aligner la documentation (lot SITE-01-GOV). |
+| A2 | Node 22 utilisé en local, Node 24 exigé | Faible, **levée** | CI Node 24 verte (§3 bis). |
 | A3 | 17 vulnérabilités d'outillage | Moyenne | Lot de mise à jour dédié, sans correction automatique. |
 | A4 | Contrastes de l'orange de marque insuffisants (WCAG AA) | Moyenne | Assombrir le texte orange ou le réserver aux grands titres ; contrôle à SITE-02. |
 | A5 | LCP accueil 3,0 s, polices bloquantes | Moyenne | Précharger/auto-héberger les polices, `font-display: swap`. |
 | A6 | `og:title` et JSON-LD absents sur certaines pages | Faible | Compléter à SITE-02. |
 | A7 | 2 arrêts de focus sans indicateur sur `/votre-idee/` | Faible | Identifier les contrôles en recette humaine. |
 | A8 | PR #14 mentionne le Diagnostic SI | Information | Ne pas reprendre en l'état (NO-GO Diagnostic SI). |
+| A14 | Résidu de #10 sous-estimé dans la première version de la matrice (réécriture d'accueil, pas seulement prix) | Moyenne, **corrigée** | Conservé dans `reuse/` et [SITE-01-reusable-assets.md](SITE-01-reusable-assets.md). |
 | A9 | Clone superficiel, historique non parcouru | Faible | Aucun impact sur les verdicts de contenu. |
+| A11 | `main` GitHub non protégée, alors que source unique de production | Élevée | Procédure exacte dans [SITE-01-GOV-plan.md](SITE-01-GOV-plan.md) §4, à appliquer par une personne autorisée. |
+| A12 | Synchronisation GitLab vers GitHub non vérifiable depuis cet environnement | Moyenne | Contrôle manuel côté GitLab ([SITE-01-GOV-plan.md](SITE-01-GOV-plan.md) §2). |
+| A13 | `format:check` et `lint:dist` absents de la CI | Faible | Les ajouter au workflow dans un lot qualité. |
 | A10 | `robots.txt` : `Disallow: /*.html?` et `Disallow: /*.json$` peuvent bloquer des ressources utiles | Faible | À vérifier avec Search Console. |
 
 ## 9. Critères de recette humaine
@@ -108,15 +139,24 @@ Causes principales : feuille Google Fonts bloquant le rendu (~800 ms) ; contrast
 5. Liens : parcourir les liens du pied de page et du Hub.
 6. Confirmer la Preview (§ ci-dessous) identique à la production hors fichiers `docs/`.
 
-## 10. Contre-revue indépendante (Codex)
+## 10. Contre-revue indépendante
 
-À examiner : exactitude des chiffres §3 et §7 (rejouer sur Node 24) ; méthode d'équivalence de contenu (matrice §4) ; conclusion A1 par lecture directe du réglage Netlify ; absence de changement de code d'exécution dans le diff de la PR (seulement `docs/`).
+Une première contre-revue a été publiée sur la PR #29 (commentaire `7482800004`) : verdict GO conditionnel, 0 P0, 3 P1, 4 P2, 4 P3. Les 4 P2 sont corrigés dans cette version (matrice et rapport). Une revue par une autre session (Codex) ou un humain reste recommandée : la première revue a été faite par la même famille d'agent que l'auteur.
+
+À examiner par un tiers : chiffres §3 bis et §7 ; méthode d'équivalence (matrice §4, limites incluses) ; historique de déploiement §5 ; plan SITE-01-GOV.
 
 ## 11. Recommandation SITE-02
 
-**GO conditionnel.** Conditions : (a) décision humaine sur la source unique de déploiement (A1) ; (b) rejeu des contrôles sur Node 24 ; (c) périmètre SITE-02 limité à l'architecture Conseil / Studio, sans reprise de #10 ni du texte Diagnostic SI de #14 ; (d) reprise ciblée des tests de mise en page de #20 comme garde-fou ; (e) correction des contrastes et du chargement des polices rattachée à SITE-02 ou à un lot qualité distinct. SITE-02 n'est pas démarré.
+**GO conditionnel.** Conditions restantes, toutes hors de ce dépôt ou en lot distinct :
+1. Protéger `main` sur GitHub (A11), par une personne autorisée, avec la procédure de [SITE-01-GOV-plan.md](SITE-01-GOV-plan.md) §4.
+2. Vérifier côté GitLab l'absence de commits non repris et de miroir vers GitHub (A12), puis exécuter le lot SITE-01-GOV.
+3. Périmètre SITE-02 limité à l'architecture Conseil / Studio ; reprise de la hiérarchie d'accueil de #10 (hors lignes tarifaires) et du texte Diagnostic SI de #14 uniquement sur décision explicite.
+4. Reprise des tests de mise en page de #20 comme garde-fou ([SITE-01-reusable-assets.md](SITE-01-reusable-assets.md)).
+5. Correction des contrastes et du chargement des polices rattachée à SITE-02 ou à un lot qualité.
 
-## 12. Mesures du Preview Netlify (PR #29, commit `23a0cf7`)
+Levée : condition de rejeu Node 24 (CI verte) et incertitude sur les vulnérabilités de production (0). SITE-02 n'est pas démarré.
+
+## 12. Mesures du Preview Netlify (PR #29, mesurées sur `23a0cf7`)
 
 URL : `https://deploy-preview-29--indxone.netlify.app` (en-tête `x-robots-tag: noindex`). Mêmes scripts qu'en §7, formulaires non utilisés.
 
@@ -130,3 +170,5 @@ URL : `https://deploy-preview-29--indxone.netlify.app` (en-tête `x-robots-tag: 
 | CI Netlify | règles de redirection et d'en-têtes : succès ; « Pages changed » : neutre (seuls des fichiers `docs/` changent) |
 
 Conclusion : le Preview est équivalent à la production pour le contenu servi ; le diff de la PR ne contient que des fichiers `docs/`.
+
+**Équivalence au SHA final.** Les mesures portent sur `23a0cf7` (déploiement `6b16a819…`). Le SHA final `3044119` (déploiement `6b16a85c…`, statut « ready ») ne diffère de `23a0cf7` que par `docs/gates/SITE-01-audit-report.md` (+15 lignes) : le contenu servi est inchangé. Les mesures n'ont pas été rejouées sur `3044119`. Les commits suivants de cette PR ne modifient que `docs/gates/`.
