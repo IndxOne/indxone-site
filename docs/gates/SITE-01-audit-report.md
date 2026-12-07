@@ -15,7 +15,7 @@ Compléments : [baseline](SITE-01-baseline.md), [matrice de réconciliation](SIT
 | Dépendances | 17 vulnérabilités signalées (14 modérées, 3 hautes), toutes dans l'outillage. **`npm audit --omit=dev` : 0 vulnérabilité** (seule dépendance d'exécution : `@netlify/blobs`). Correctifs = montées majeures, non appliquées. |
 | Accessibilité | Lighthouse accessibilité 95 à 96 : contrastes insuffisants (orange `#c8603a`). Navigation clavier et lien d'évitement présents. |
 | Performance mobile | Accueil 89 (LCP 3,0 s), produits 91, votre-idée 92, collectivités 99, projets 100. |
-| Branche `main` GitHub | **Non protégée** (`protected=false`) : à protéger avant de s'appuyer sur elle comme source unique ([SITE-01-GOV-plan.md](SITE-01-GOV-plan.md) §4). |
+| Branche `main` GitHub | **Protégée depuis le 2026-12-07** (protection classique appliquée par le propriétaire, vérifiée par lecture API : `protected=true`, PR obligatoire, contrôle `checks` requis, branche à jour, force push et suppression interdits, conversations résolues, contournement administrateur autorisé). Aucun ruleset : l'endpoint `rules/branches/main` renvoie `[]`, ce qui est attendu avec une protection classique. |
 | Recommandation SITE-02 | **GO conditionnel** (voir §11). |
 
 ## 2. Environnement d'exécution et écart
@@ -125,7 +125,7 @@ Causes principales : feuille Google Fonts bloquant le rendu (~800 ms) ; contrast
 | A8 | PR #14 mentionne le Diagnostic SI | Information | Ne pas reprendre en l'état (NO-GO Diagnostic SI). |
 | A14 | Résidu de #10 sous-estimé dans la première version de la matrice (réécriture d'accueil, pas seulement prix) | Moyenne, **corrigée** | Conservé dans `reuse/` et [SITE-01-reusable-assets.md](SITE-01-reusable-assets.md). |
 | A9 | Clone superficiel, historique non parcouru | Faible | Aucun impact sur les verdicts de contenu. |
-| A11 | `main` GitHub non protégée, alors que source unique de production | Élevée | Procédure exacte dans [SITE-01-GOV-plan.md](SITE-01-GOV-plan.md) §4, à appliquer par une personne autorisée. |
+| A11 | `main` GitHub non protégée, alors que source unique de production | Élevée, **levée** | Protection classique appliquée par le propriétaire et vérifiée (voir §1). Résidu : `enforce_admins` désactivé (contournement administrateur possible), 0 approbation requise (un seul mainteneur). |
 | A12 | Synchronisation GitLab vers GitHub non vérifiable depuis cet environnement | Moyenne | Contrôle manuel côté GitLab ([SITE-01-GOV-plan.md](SITE-01-GOV-plan.md) §2). |
 | A13 | `format:check` et `lint:dist` absents de la CI | Faible | Les ajouter au workflow dans un lot qualité. |
 | A15 | Le Preview de `f12403d` a échoué (« Build script returned non-zero exit code: 2 ») : le scan de secrets Netlify a signalé la valeur de `NETLIFY_SITE_ID` écrite en clair dans `SITE-01-GOV-plan.md`. Le build local et la CI GitHub passaient. | Faible, **corrigée** | Identifiant retiré (`678c034`). Règle : ne jamais écrire en clair, dans `docs/`, une valeur d'identifiant de plateforme (site, projet, compte) ; le scan s'applique aussi aux fichiers sources. |
@@ -149,7 +149,7 @@ Une première contre-revue a été publiée sur la PR #29 (commentaire `74828000
 ## 11. Recommandation SITE-02
 
 **GO conditionnel.** Conditions restantes, toutes hors de ce dépôt ou en lot distinct :
-1. Protéger `main` sur GitHub (A11), par une personne autorisée, avec la procédure de [SITE-01-GOV-plan.md](SITE-01-GOV-plan.md) §4.
+1. ~~Protéger `main` sur GitHub (A11).~~ **Fait et vérifié.**
 2. Vérifier côté GitLab l'absence de commits non repris et de miroir vers GitHub (A12), puis exécuter le lot SITE-01-GOV.
 3. Périmètre SITE-02 limité à l'architecture Conseil / Studio ; reprise de la hiérarchie d'accueil de #10 (hors lignes tarifaires) et du texte Diagnostic SI de #14 uniquement sur décision explicite.
 4. Reprise des tests de mise en page de #20 comme garde-fou ([SITE-01-reusable-assets.md](SITE-01-reusable-assets.md)).
