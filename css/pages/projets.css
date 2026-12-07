@@ -519,3 +519,8 @@
     grid-auto-columns: minmax(88px, 1fr);
   }
 }
+
+/* Fond sombre : accent clair (AA) */
+.project-card-featured .project-kicker {
+  color: var(--gold-light) !important;
+}
