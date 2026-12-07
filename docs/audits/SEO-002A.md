@@ -1,5 +1,7 @@
 # SEO-002A — audit technique vitrine
 
+> Note SITE-01-GOV (2026-12-07) : les constats de déploiement GitLab ci-dessous sont historiques. Netlify utilise désormais GitHub `IndxOne/indxone-site`, branche `main` ; les instructions anciennes ne s'appliquent plus.
+
 Source de vérité : https://github.com/IndxOne/indxone-site/issues/7.
 Audit en lecture seule effectué avant correction sur `ux/premium-site-preview`,
 base `0e3ae4ae18d234e3d4e490ca04cdbedcc1da426c`, le 7 octobre 2026.
