@@ -128,6 +128,7 @@ Causes principales : feuille Google Fonts bloquant le rendu (~800 ms) ; contrast
 | A11 | `main` GitHub non protégée, alors que source unique de production | Élevée | Procédure exacte dans [SITE-01-GOV-plan.md](SITE-01-GOV-plan.md) §4, à appliquer par une personne autorisée. |
 | A12 | Synchronisation GitLab vers GitHub non vérifiable depuis cet environnement | Moyenne | Contrôle manuel côté GitLab ([SITE-01-GOV-plan.md](SITE-01-GOV-plan.md) §2). |
 | A13 | `format:check` et `lint:dist` absents de la CI | Faible | Les ajouter au workflow dans un lot qualité. |
+| A15 | Le Preview de `f12403d` a échoué (« Build script returned non-zero exit code: 2 ») : le scan de secrets Netlify a signalé la valeur de `NETLIFY_SITE_ID` écrite en clair dans `SITE-01-GOV-plan.md`. Le build local et la CI GitHub passaient. | Faible, **corrigée** | Identifiant retiré (`678c034`). Règle : ne jamais écrire en clair, dans `docs/`, une valeur d'identifiant de plateforme (site, projet, compte) ; le scan s'applique aussi aux fichiers sources. |
 | A10 | `robots.txt` : `Disallow: /*.html?` et `Disallow: /*.json$` peuvent bloquer des ressources utiles | Faible | À vérifier avec Search Console. |
 
 ## 9. Critères de recette humaine
