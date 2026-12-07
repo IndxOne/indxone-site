@@ -6,7 +6,7 @@ Décision d'architecture : GitHub `IndxOne/indxone-site` est la seule source de 
 
 ## 1. Preuves à l'appui
 
-- Netlify (site `indxone`, `541e0fea-af16-4fc1-87b1-18c6572a4391`) : fournisseur `github`, dépôt `IndxOne/indxone-site`, branche `main`, commande `npm run build:all`, aucune clé de déploiement. Déploiement publié : `c6ddfb9`.
+- Netlify (site `indxone`, identifiant commençant par `541e0fea`, relevé via l'API Netlify) : fournisseur `github`, dépôt `IndxOne/indxone-site`, branche `main`, commande `npm run build:all`, aucune clé de déploiement. Déploiement publié : `c6ddfb9`.
 - Les 89 derniers déploiements de la fenêtre lue (du 2026-10-07 au 2026-12-07), production comprise (9), portent tous un lien de commit GitHub. Aucun ne pointe vers GitLab.
 - Les 8 derniers commits de `main` sont des fusions ou commits GitHub (#18, #19, #26, #28).
 
