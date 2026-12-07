@@ -1,0 +1,117 @@
+# SITE-01 — Rapport d'audit de référence
+
+Date : 2026-12-07. Branche : `chore/site-01-baseline-reconciliation`. Base : `main` = `c6ddfb9`.
+Périmètre : documentaire uniquement. Aucun changement de code d'exécution, aucune fusion, aucune fermeture, aucun déploiement, aucun formulaire réel envoyé, aucune action sur le Diagnostic SI.
+Compléments : [baseline](SITE-01-baseline.md), [matrice de réconciliation](SITE-01-reconciliation-matrix.md).
+
+## 1. Synthèse
+
+| Sujet | Résultat |
+|---|---|
+| Qualité technique de main | Bonne : lint CSS, lint HTML, 55 tests unitaires, build, 118 tests navigateur passent. |
+| Production | `indxone.com` sert `c6ddfb9`, identique à main. Sans erreur console, sans débordement horizontal (8 pages × 4 largeurs). |
+| Discordance de source de déploiement | **Confirmée.** README, `package.json` et `.gitlab-ci.yml` désignent GitLab ; Netlify déploie en réalité depuis GitHub `IndxOne/indxone-site`, branche `main`. |
+| PR ouvertes | 5, toutes obsolètes ou quasi intégrées. Un seul résidu à valeur : tests de mise en page de #20. |
+| Dépendances | 17 vulnérabilités signalées (14 modérées, 3 hautes), toutes dans l'outillage de build et de test, aucune en production. Correctifs = montées majeures, non appliquées. |
+| Accessibilité | Lighthouse accessibilité 95 à 96 : contrastes insuffisants (orange `#c8603a`). Navigation clavier et lien d'évitement présents. |
+| Performance mobile | Accueil 89 (LCP 3,0 s), produits 91, votre-idée 92, collectivités 99, projets 100. |
+| Recommandation SITE-02 | **GO conditionnel** (voir §9). |
+
+## 2. Environnement d'exécution et écart
+
+Exigence du projet : Node 24, npm 11. Environnement d'audit : Node 22.23.5, npm 10.9.9. Conséquence : 5 avertissements `EBADENGINE` à `npm ci`. Tous les contrôles ont réussi malgré cet écart ; ils devront être rejoués sur Node 24 (CI GitHub « Site checks », CI GitLab, Netlify `NODE_VERSION = 24`) avant toute décision de fusion.
+
+## 3. Résultats des contrôles (exécutés, non supposés)
+
+| Contrôle | Commande | Résultat |
+|---|---|---|
+| Installation | `npm ci` | 451 paquets, sortie 0, 5 avertissements de moteur |
+| Lint CSS | `npm run lint:css` | sortie 0 |
+| Tests unitaires | `npm run test:unit` | 5 fichiers, 55 tests passés |
+| Build | `npm run build` | sortie 0 (`dist` produit) |
+| Lint HTML | `npm run lint:html` | sortie 0 |
+| Tests navigateur | `npx playwright test --trace off` | 118 passés (57,8 s), 0 échec |
+| Audit dépendances | `npm audit` (sans correction) | 0 critique, 3 hautes, 14 modérées, 17 au total |
+
+Note : les tests d'envoi de `/votre-idee` simulent l'API (`POST /api/submit-idee` répond 501 sur le serveur statique local, comportement attendu des tests). Aucun envoi réel.
+
+## 4. Dépendances
+
+Hautes : `vite`, `source-map-js`, `ws` (transitives, via `vitest`). Modérées : `vitest`, `@vitest/mocker`, `stylelint` et ses dépendances (`file-entry-cache`, `flat-cache`, `rimraf`, `glob`), `@fullhuman/postcss-purgecss` et `purgecss`, `postcss-selector-parser`, `fast-uri`, `terser`.
+Correctifs proposés par `npm audit` : `stylelint@18.2.0`, `stylelint-config-standard@41.1.0`, `@fullhuman/postcss-purgecss@9.1.0` (majeurs). Aucun n'a été appliqué (consigne). Risque : outillage de développement et de CI uniquement ; le code livré est statique. À traiter dans un lot dédié avec test de non-régression du build.
+
+## 5. Source de déploiement
+
+| Source | Indication |
+|---|---|
+| `README.md` | « source de déploiement actuelle : GitLab. GitHub sert de miroir et de revue. » |
+| `package.json` | dépôt et tickets : `gitlab.com/indxone-group/indxone-site` |
+| `.gitlab-ci.yml` | lint, tests, build sur Node 24 |
+| Netlify (API, site `indxone`, id `541e0fea…`) | dépôt `github.com/IndxOne/indxone-site`, fournisseur `github`, branche `main`, déploiement publié `c6ddfb9` |
+
+Conclusion : la production suit GitHub. La documentation est périmée. Risque : un push GitLab ne déclenche rien ; des correctifs consignés côté GitLab pourraient ne jamais être publiés. À faire : décision humaine sur la source unique, puis alignement README, `package.json` et pipeline. Note : le site `cv-indxone` est, lui, bien relié à GitLab, ce qui entretient la confusion.
+
+## 6. Contrat des formulaires
+
+`netlify.toml` redirige `/api/submit-idee` vers `submit-idea` et `/api/contact` vers `contact-api`. Logique partagée dans `netlify/functions/_shared/forms.mjs` (validation, délai, piège à robots, livraison). Contrat documenté dans `docs/submission-contract.md` (endpoints, validation, retries, preview, limites). Tests unitaires `submit-idea` et `idea-client` couvrent la charge utile. Aucune soumission réelle effectuée sur la production ni sur Preview ; la recette humaine des formulaires se fait par simulation uniquement.
+
+## 7. Mesures du site public (indxone.com, 2026-12-07)
+
+Méthode : Playwright Chromium, 8 pages du sitemap × 320 / 375 / 390 / 1440 px ; Lighthouse 12.6.1 mobile ; HEAD sur les liens.
+
+| Mesure | Résultat |
+|---|---|
+| Statut HTTP | 200 sur 32 chargements |
+| Débordement horizontal | 0 cas sur 32 |
+| Erreurs console | 0 |
+| Images sans `alt` | 0 |
+| Liens internes et `*.indxone.com` | 22 liens distincts, 0 en erreur |
+| Cibles < 24 px (390 px) | 0 à 5 par page (accueil 4, produits 3, mentions 3, confidentialité 4, accessibilité 4, votre-idée 5) |
+| Clavier | lien d'évitement présent partout ; indicateur de focus visible sur 100 % des arrêts testés (23 à 25 par page) sur 7 pages ; `/votre-idee/` : 21 sur 23, soit 2 arrêts sans indicateur |
+| SEO | titre, description, canonique, `lang="fr"`, un seul `h1` sur 8 pages ; `og:title` absent sur `/projets/`, `/accessibilite/`, `/votre-idee/` ; JSON-LD absent sur `/produits/` et `/votre-idee/` |
+| En-têtes | CSP, HSTS 1 an, `X-Frame-Options: SAMEORIGIN`, `nosniff`, Referrer-Policy, Permissions-Policy : tous présents |
+| `robots.txt`, `sitemap.xml` | 200 ; 8 URL au sitemap |
+
+Lighthouse mobile (performance / accessibilité / bonnes pratiques / SEO) :
+
+| Page | Perf | A11y | BP | SEO | LCP |
+|---|---|---|---|---|---|
+| `/` | 89 | 95 | 100 | 100 | 3,0 s |
+| `/collectivites/` | 99 | 95 | 100 | 100 | 1,8 s |
+| `/projets/` | 100 | 95 | 100 | 100 | 1,0 s |
+| `/produits/` | 91 | 95 | 100 | 100 | 2,8 s |
+| `/votre-idee/` | 92 | 96 | 100 | 100 | 2,7 s |
+
+Causes principales : feuille Google Fonts bloquant le rendu (~800 ms) ; contraste de `#c8603a` sur fond clair (3,6 à 4,04, seuil 4,5) pour le logo, les `section-label` et `hero-label` ; contraste `#4a5560` sur fond sombre de `.service-price` (2,39) ; badge « EN LIGNE » blanc sur vert (4,29). Ces constats sont des défauts de conception, pas des régressions.
+
+## 8. Anomalies, risques, recommandations
+
+| # | Constat | Gravité | Recommandation |
+|---|---|---|---|
+| A1 | Source de déploiement documentée (GitLab) ≠ réelle (GitHub) | Élevée | Décider la source unique, corriger README, `package.json`, pipeline. |
+| A2 | Node 22 utilisé pour l'audit, Node 24 exigé | Moyenne | Rejouer sur Node 24 en CI avant fusion. |
+| A3 | 17 vulnérabilités d'outillage | Moyenne | Lot de mise à jour dédié, sans correction automatique. |
+| A4 | Contrastes de l'orange de marque insuffisants (WCAG AA) | Moyenne | Assombrir le texte orange ou le réserver aux grands titres ; contrôle à SITE-02. |
+| A5 | LCP accueil 3,0 s, polices bloquantes | Moyenne | Précharger/auto-héberger les polices, `font-display: swap`. |
+| A6 | `og:title` et JSON-LD absents sur certaines pages | Faible | Compléter à SITE-02. |
+| A7 | 2 arrêts de focus sans indicateur sur `/votre-idee/` | Faible | Identifier les contrôles en recette humaine. |
+| A8 | PR #14 mentionne le Diagnostic SI | Information | Ne pas reprendre en l'état (NO-GO Diagnostic SI). |
+| A9 | Clone superficiel, historique non parcouru | Faible | Aucun impact sur les verdicts de contenu. |
+| A10 | `robots.txt` : `Disallow: /*.html?` et `Disallow: /*.json$` peuvent bloquer des ressources utiles | Faible | À vérifier avec Search Console. |
+
+## 9. Critères de recette humaine
+
+1. Production : ouvrir les 8 pages à 320 et 390 px, aucun défilement horizontal, menu utilisable.
+2. Parcours clavier : Tab sur l'accueil et `/votre-idee/`, focus visible, lien d'évitement fonctionnel.
+3. Formulaires : sur la Preview uniquement, simuler un envoi avec données fictives ; vérifier le message de succès et d'erreur. Jamais de formulaire réel prospect.
+4. Contrastes : vérifier visuellement logo, étiquettes de section, prix de service.
+5. Liens : parcourir les liens du pied de page et du Hub.
+6. Confirmer la Preview (§ ci-dessous) identique à la production hors fichiers `docs/`.
+
+## 10. Contre-revue indépendante (Codex)
+
+À examiner : exactitude des chiffres §3 et §7 (rejouer sur Node 24) ; méthode d'équivalence de contenu (matrice §4) ; conclusion A1 par lecture directe du réglage Netlify ; absence de changement de code d'exécution dans le diff de la PR (seulement `docs/`).
+
+## 11. Recommandation SITE-02
+
+**GO conditionnel.** Conditions : (a) décision humaine sur la source unique de déploiement (A1) ; (b) rejeu des contrôles sur Node 24 ; (c) périmètre SITE-02 limité à l'architecture Conseil / Studio, sans reprise de #10 ni du texte Diagnostic SI de #14 ; (d) reprise ciblée des tests de mise en page de #20 comme garde-fou ; (e) correction des contrastes et du chargement des polices rattachée à SITE-02 ou à un lot qualité distinct. SITE-02 n'est pas démarré.
