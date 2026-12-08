@@ -94,6 +94,25 @@ test.describe("SITE-02B home", () => {
     await expect(page.locator(".h2b-visual figcaption")).toContainText("données fictives");
   });
 
+  test("Studio audiences wording and rights-safe communal visual", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("#studio .h2b-rows")).toContainText("Sites et solutions numériques pour vos projets personnels");
+    const img = page.locator(".terrain-list img").nth(1);
+    await expect(img).toHaveAttribute("src", /commune-illustration/);
+    await expect(img).toHaveAttribute("alt", /sans blason ni photographie/);
+    expect(await page.locator("img[src*='mairie-']").count()).toBe(0);
+  });
+
+  test("/projets/ hero shows justified markers only, grid stays balanced", async ({ page }) => {
+    await page.goto("/projets/");
+    const text = await page.locator("body").innerText();
+    for (const t of ["30+", "5 ans", "Projets menés"]) expect(text, t).not.toContain(t);
+    const stats = page.locator(".projets-hero .hero-stats-compact");
+    await expect(stats.locator(".h-stat strong").first()).toHaveText(String(await page.locator(".project-card").count()));
+    const cols = await stats.evaluate((e) => getComputedStyle(e).gridTemplateColumns.split(" ").length);
+    expect(cols).toBe(await stats.locator("> *").count());
+  });
+
   test("Conseil and Studio cards share radius, border and surface", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/");
