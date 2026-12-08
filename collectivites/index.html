@@ -10,11 +10,8 @@
       name="description"
       content="Site officiel de votre commune, conçu selon les principes RGPD et d'accessibilité. Formules à partir de 1 490 € HT."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/sora-latin-var-5.3.1.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/dm-serif-display-latin-400-5.3.1.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="alternate" hreflang="fr" href="https://indxone.com/collectivites/" />
     <link rel="alternate" hreflang="x-default" href="https://indxone.com/collectivites/" />
     <meta property="og:type" content="website" />
@@ -74,6 +71,7 @@
   <body data-form-context="collectivite">
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <!--#include file="_includes/nav.html" -->
+    <nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="/studio/">Studio</a></li><li aria-current="page">Collectivités</li></ol></nav>
     <section class="hero hero-collectivites" id="main-content" aria-label="Offre Collectivités - Page d'accueil">
       <div class="hero-badge">🏛️ Offre Collectivités · INDXONE</div>
       <h1>Le site officiel de votre <em>commune</em>, pensé pour vos habitants</h1>
