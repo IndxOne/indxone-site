@@ -227,3 +227,15 @@ describe("SITE-02E : révélation progressive", () => {
     expect(titles.size).toBe(9);
   });
 });
+
+describe("SITE-02E : offre issue d'un lien précédent", () => {
+  it("?type=collectivite puis ?type=mariage sans offre : l'intention collectivités ne persiste pas", async () => {
+    const first = boot("?type=collectivite");
+    expect(first.offer()).toBe("collectivites");
+    const second = boot("?type=mariage", first.stored());
+    expect(second.checked()).toBe("créer un site événementiel");
+    expect(second.offer()).toBe("autre");
+    expect(second.form.elements.goal.value).toBe("");
+    expect((await payloadFor(second)).offer_intent).toBe("autre");
+  });
+});

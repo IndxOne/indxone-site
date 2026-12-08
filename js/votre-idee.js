@@ -166,9 +166,13 @@
       return;
     }
     const wasEmpty = !hasUserContent() || seeded;
-    if (seeded && form.elements.goal.value === COLLECTIVITE_GOAL) {
-      form.elements.goal.value = "";
-      form.elements.audience.value = "";
+    if (seeded) {
+      // Values left by a previous link are not user choices: start from defaults.
+      offerIntent.value = "autre";
+      if (form.elements.goal.value === COLLECTIVITE_GOAL) {
+        form.elements.goal.value = "";
+        form.elements.audience.value = "";
+      }
     }
     const target = projectTypeChoices.find((choice) => choice.value === link.choice);
     if (target) target.checked = true;

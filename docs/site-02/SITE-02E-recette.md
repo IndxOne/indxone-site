@@ -15,7 +15,8 @@ Issue #40. Base 4acb019. Aucun envoi réel, merge, production ni démarrage de S
 3. Brouillon saisi par l'utilisateur, même choix : rien ne change.
 4. Brouillon saisi, choix différent : brouillon conservé, bandeau « Votre brouillon est conservé » et bouton explicite « Utiliser ce choix ». Le texte saisi n'est jamais effacé.
 5. Le préremplissage collectivité ne remplit que des champs vides.
-6. `url_seeded` est un drapeau local du brouillon, absent du payload. Anciens brouillons (sans drapeau) traités comme saisis par l'utilisateur.
+6. Une offre laissée par un lien précédent est réinitialisée à « autre » quand un nouveau lien remplace un brouillon issu d'un lien (correctif post-recette).
+7. `url_seeded` est un drapeau local du brouillon, absent du payload. Anciens brouillons (sans drapeau) traités comme saisis par l'utilisateur.
 
 ## Invariants vérifiés
 UUID et `started_at` conservés ; `created_at` régénéré ; consentement jamais restauré ni stocké ; honeypot jamais stocké ; simulation Preview sans fausse confirmation ; payload de chaque type validé par `validatePayload` du serveur ; aucune nouvelle dépendance ni collecte.
@@ -32,7 +33,7 @@ UUID et `started_at` conservés ; `created_at` régénéré ; consentement jamai
 - [ ] Mobile 320/375/390 : une colonne, pas de défilement horizontal, cibles ≥ 44 px
 
 ## Preuves automatiques
-`tests/unit/idea-02e.test.js` (38) ; `tests/e2e/site-02e-contact.spec.js` (27, envois interceptés) ; suite : 97 unitaires, 253 e2e, lint OK.
+`tests/unit/idea-02e.test.js` (39) ; `tests/e2e/site-02e-contact.spec.js` (27, envois interceptés) ; suite : 98 unitaires, 253 e2e, lint OK.
 
 ## Limites connues
 - Le focus initial sur le titre d'étape 1 (historique) affiche un cadre au chargement : non modifié.
