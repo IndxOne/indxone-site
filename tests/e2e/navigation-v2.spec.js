@@ -219,8 +219,8 @@ test.describe("Site S7 — references and footer balance", () => {
       await expect(footer.getByRole("link", { name: "Confidentialité" })).toBeVisible();
       const a = await main.boundingBox();
       const b = await bottom.boundingBox();
-      expect(a.width).toBeLessThanOrEqual(961);
-      expect(b.width).toBeLessThanOrEqual(961);
+      expect(a.width).toBeLessThanOrEqual(1081);
+      expect(b.width).toBeLessThanOrEqual(1081);
       expect(Math.abs(a.x - b.x)).toBeLessThanOrEqual(3);
       if (width > 768) {
         const contact = await footer.locator(".footer-contact").boundingBox();

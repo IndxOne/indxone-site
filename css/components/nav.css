@@ -209,16 +209,20 @@
   .mobile-menu-toggle {
     display: flex;
     position: fixed;
-    top: 1.7rem;
-    right: 1.5rem;
+    top: calc(1.7rem - 7px);
+    right: calc(1.5rem - 3px);
     z-index: calc(var(--z-sticky) + 1);
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 4px;
+    width: var(--btn-h);
+    height: var(--btn-h);
     cursor: pointer;
     background: none;
     border: none;
     color: inherit;
-    padding: 8px;
+    padding: 0;
   }
 
   .mobile-menu-toggle .bar {

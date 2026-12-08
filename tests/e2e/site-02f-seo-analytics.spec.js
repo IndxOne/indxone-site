@@ -32,6 +32,7 @@ test.describe("SITE-02F SEO et analytique", () => {
       window.__plausibleCalls = [];
       window.plausible = (...args) => window.__plausibleCalls.push(args);
     });
+    await page.route("https://plausible.io/**", (route) => route.fulfill({ status: 200, contentType: "text/javascript", body: "" }));
     await page.route("**/api/submit-idee", (route) =>
       route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: false, simulated: true, message: "Mode Preview : demande validée, aucun envoi effectué." }) })
     );

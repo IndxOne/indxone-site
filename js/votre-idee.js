@@ -327,7 +327,7 @@
       currentStep === reviewIndex ? "Récapitulatif" : "Étape " + (visibleIndex + 1) + " sur " + total;
   }
 
-  function showStep(nextStep) {
+  function showStep(nextStep, moveFocus = true) {
     currentStep = nextStep;
     steps.forEach((step) => {
       step.hidden = Number(step.dataset.step) !== currentStep;
@@ -336,6 +336,7 @@
     if (review) review.hidden = currentStep !== reviewIndex;
     updateProgress();
     clearError();
+    if (!moveFocus) return;
     window.scrollTo({ top: 0, behavior: "smooth" });
     const heading = (currentStep === reviewIndex ? review : steps[currentStep]).querySelector("legend, h2");
     heading?.focus?.({ preventScroll: true });
@@ -433,5 +434,5 @@
   saveDraft();
   applyLink(readLink(), false);
   syncBranch();
-  showStep(0);
+  showStep(0, false);
 })();
