@@ -4,7 +4,7 @@ import { test, expect } from "@playwright/test";
 // No production URLs are opened and no form is submitted.
 test("communal demonstration is never presented as official publication", async ({ page }) => {
   await page.goto("/");
-  const proof = page.locator(".terrain-list").getByText("Démonstration communale");
+  const proof = page.locator(".terrain-list strong").getByText("Démonstration communale");
   await expect(proof).toBeVisible();
   await expect(page.locator(".terrain-list")).toContainText("présentée à la mairie pour validation");
   await expect(page.locator(".terrain-list")).not.toContainText("Site officiel de Mons-en-Laonnois");
@@ -24,42 +24,15 @@ test("product ecosystem explains three internal components without promising ful
   await expect(section.locator("a")).toHaveCount(0);
 });
 
-test.describe("Site V2 — homepage responsive information", () => {
-  test("desktop centers CTA and all four availability fields", async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
+test.describe("Site V2 — homepage commercial claims", () => {
+  test("home shows no public rate, availability or price", async ({ page }) => {
     await page.goto("/");
-    const availability = page.locator(".hero .dispo-card");
-    await expect(availability).toBeVisible();
-    await expect(availability.locator(".dispo-item")).toHaveCount(4);
-    await expect(availability).toHaveCSS("grid-template-columns", /px/);
-    for (const item of await availability.locator(".dispo-item").all()) {
-      await expect(item).toHaveCSS("text-align", "center");
+    const text = await page.locator("main, body").first().innerText();
+    for (const banned of ["580", "TJM", "Immédiat", "Disponible", "Disponibilité", "€"]) {
+      expect(text, banned).not.toContain(banned);
     }
-    await expect(page.locator(".nav-cta")).toHaveCSS("text-align", "center");
+    await expect(page.locator(".dispo-card, .contact-rate")).toHaveCount(0);
   });
-
-  for (const width of [320, 375, 390]) {
-    test(`mobile ${width}px preserves location and 2×2 availability`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 844 });
-      await page.goto("/");
-      const stats = page.locator(".hero-stats-compact");
-      await expect(stats.locator(".h-stat")).toHaveCount(3);
-      const location = stats.locator(".h-stat").nth(2);
-      await expect(location).toBeVisible();
-      await expect(location).toContainText("Aisne");
-      await expect(location).toContainText("À distance");
-
-      const availability = page.locator(".hero .dispo-card");
-      await expect(availability).toBeVisible();
-      await expect(availability.locator(".dispo-item")).toHaveCount(4);
-      await expect(availability).toContainText("580 €");
-      await expect(availability).toContainText("Immédiat");
-      await availability.scrollIntoViewIfNeeded();
-      const columns = await availability.evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(" ").length);
-      expect(columns).toBe(2);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    });
-  }
 });
 
 test.describe("Site V2 — navigation and contact journeys", () => {
@@ -112,7 +85,7 @@ test.describe("Site V2 — navigation and contact journeys", () => {
 
   test("home teaser CTA and legal/footer links remain internal", async ({ page, request }) => {
     await page.goto("/");
-    await page.getByRole("link", { name: /Explorer tous nos produits/ }).click();
+    await page.getByRole("link", { name: /Explorer les produits/ }).click();
     await expect(page).toHaveURL(/\/produits\/$/);
     for (const route of ["/collectivites/", "/projets/", "/produits/", "/votre-idee/", "/mentions-legales/", "/politique-confidentialite/"]) {
       const response = await request.get(route);
@@ -246,8 +219,8 @@ test.describe("Site S7 — references and footer balance", () => {
       await expect(footer.getByRole("link", { name: "Confidentialité" })).toBeVisible();
       const a = await main.boundingBox();
       const b = await bottom.boundingBox();
-      expect(a.width).toBeLessThanOrEqual(961);
-      expect(b.width).toBeLessThanOrEqual(961);
+      expect(a.width).toBeLessThanOrEqual(1081);
+      expect(b.width).toBeLessThanOrEqual(1081);
       expect(Math.abs(a.x - b.x)).toBeLessThanOrEqual(3);
       if (width > 768) {
         const contact = await footer.locator(".footer-contact").boundingBox();

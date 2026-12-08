@@ -1,6 +1,6 @@
 # INDXONE
 
-Vitrine statique : HTML, CSS modulaire, JavaScript. Publication Netlify depuis `dist/` ; source de déploiement actuelle : GitLab. GitHub sert de miroir et de revue.
+Vitrine statique : HTML, CSS modulaire, JavaScript. Publication Netlify depuis `dist/` ; source de vérité et de déploiement : GitHub `IndxOne/indxone-site`, branche `main`. Les PR disposent de Deploy Previews Netlify. GitLab est une source historique, non destinée aux nouveaux changements.
 
 ## Développement
 
@@ -35,7 +35,7 @@ Le build échoue et supprime l'artefact partiel si une page, un include ou un bu
 - Netlify Blobs conserve uniquement un reçu technique (hash, état, date) pour empêcher les doubles envois, y compris entre instances et déploiements.
 - Réponse réseau ambiguë : aucun nouvel envoi automatique. Réconciliation manuelle avant reprise.
 
-Contrat : [docs/submission-contract.md](docs/submission-contract.md). Validation et transfert GitLab : [docs/gates/SITE-001.md](docs/gates/SITE-001.md).
+Contrat : [docs/submission-contract.md](docs/submission-contract.md). Historique de validation (ancienne procédure GitLab, obsolète) : [docs/gates/SITE-001.md](docs/gates/SITE-001.md).
 
 ## Tests
 

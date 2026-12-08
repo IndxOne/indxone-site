@@ -10,27 +10,22 @@
       name="description"
       content="Site officiel de votre commune, conçu selon les principes RGPD et d'accessibilité. Formules à partir de 1 490 € HT."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/sora-latin-var-5.3.1.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/dm-serif-display-latin-400-5.3.1.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="alternate" hreflang="fr" href="https://indxone.com/collectivites/" />
     <link rel="alternate" hreflang="x-default" href="https://indxone.com/collectivites/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://indxone.com/collectivites/" />
-    <meta property="og:title" content="INDXONE — Sites web pour mairies &amp; communes | Offre Collectivités" />
+    <meta property="og:title" content="INDXONE — Sites web mairies &amp; communes | Offre Collectivités" />
     <meta
       property="og:description"
       content="Site officiel de votre commune, conçu selon les principes RGPD et d'accessibilité. Formules à partir de 1 490 € HT."
     />
     <meta property="og:image" content="https://indxone.com/img/icon-ix.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="INDXONE" />
     <meta property="og:locale" content="fr_FR" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="INDXONE — Sites web pour mairies &amp; communes | Offre Collectivités" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="INDXONE — Sites web mairies &amp; communes | Offre Collectivités" />
     <meta
       name="twitter:description"
       content="Site officiel de votre commune, conçu selon les principes RGPD et d'accessibilité. Formules à partir de 1 490 € HT."
@@ -43,7 +38,8 @@
         "@graph": [
           {
             "@type": "Service",
-            "name": "Site web pour mairies &amp; communes",
+            "url": "https://indxone.com/collectivites/",
+            "name": "Site web pour mairies & communes",
             "description": "Site institutionnel pour les communes, conçu avec une attention à l'accessibilité et à la confidentialité des données.",
             "provider": {
               "@type": "Organization",
@@ -74,6 +70,7 @@
   <body data-form-context="collectivite">
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <!--#include file="_includes/nav.html" -->
+    <nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="/studio/">Studio</a></li><li aria-current="page">Collectivités</li></ol></nav>
     <section class="hero hero-collectivites" id="main-content" aria-label="Offre Collectivités - Page d'accueil">
       <div class="hero-badge">🏛️ Offre Collectivités · INDXONE</div>
       <h1>Le site officiel de votre <em>commune</em>, pensé pour vos habitants</h1>

@@ -300,7 +300,7 @@ Créer `netlify.toml` (absent aujourd’hui) :
 | REF-01 | Utiliser `_includes/head.html`, `footer.html`, `nav` via build (SSI ou script assemble) au lieu de copier nav dans chaque HTML | Haute |
 | REF-02 | Centraliser Plausible dans `_includes/analytics.html` (éviter double script footer + index) | Moyenne |
 | REF-03 | Remplacer `README.md` template par doc projet réelle | Haute |
-| REF-04 | CI GitLab : `npm run lint && npm run test:all && npm run build:all` sur chaque MR | Haute |
+| REF-04 | CI GitHub Actions : workflow `Site checks` sur chaque PR (lint, tests unitaires, build et navigateur). | Haute |
 
 ### 8.3 Fichiers suspects
 

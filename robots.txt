@@ -8,8 +8,9 @@ Disallow: /.git/
 Disallow: /.codex/
 Disallow: /.agents/
 
-# Exclusions techniques existantes, communes à tous les robots.
-Disallow: /*.html?
+# Types de fichiers techniques absents du site public : exclusion de précaution.
+# (Retrait de /*.html? : règle sans objet, les pages sont servies sans extension.
+# Bloquer ces URLs empêcherait de lire leurs redirections et canoniques.)
 Disallow: /*.php$
 Disallow: /*.sh$
 Disallow: /*.json$
