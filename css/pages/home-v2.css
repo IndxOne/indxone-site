@@ -1,0 +1,491 @@
+/* SITE-02B-UX : accueil clair et lumineux. Jetons : css/variables.css (SITE-02B-UX). */
+.h2b-wrap {
+  max-width: var(--wrap-max);
+  margin-inline: auto;
+}
+
+.h2b-label,
+.h2b-eyebrow {
+  margin: 0 0 var(--space-sm);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+/* Boutons : un seul système */
+.h2b-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--btn-h);
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out);
+}
+
+.h2b-btn-primary {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.h2b-btn-primary:hover {
+  background: #1F2F3D;
+}
+
+.h2b-btn-ghost {
+  border: 1px solid rgb(12 22 32 / 28%);
+  color: var(--ink);
+}
+
+.h2b-btn-ghost:hover {
+  background: rgb(12 22 32 / 6%);
+}
+
+.h2b-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--btn-h);
+  color: var(--text-accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.h2b-link:hover {
+  text-decoration: underline;
+}
+
+/* Hero */
+.h2b-hero {
+  display: grid;
+  justify-items: center;
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--section-x) 0;
+  text-align: center;
+  background: var(--hero-wash), var(--surface-paper);
+}
+
+.h2b-hero-copy {
+  max-width: 760px;
+}
+
+.h2b-hero h1 {
+  margin: 0 0 var(--space-md);
+  font-family: var(--font-secondary);
+  font-size: clamp(2.2rem, 6vw, 3.9rem);
+  font-weight: 400;
+  line-height: 1.07;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.h2b-lead {
+  max-width: 52ch;
+  margin: 0 auto var(--space-xl);
+  color: var(--ink-light);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.h2b-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.h2b-loc {
+  margin: var(--space-md) 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-light);
+}
+
+.h2b-visual {
+  position: relative;
+  width: min(100%, 880px);
+  margin: var(--space-2xl) 0 0;
+}
+
+.h2b-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgb(12 22 32 / 18%);
+  border-bottom: 0;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  box-shadow: var(--shadow-device);
+}
+
+.h2b-visual figcaption {
+  padding: var(--space-md) 0 var(--space-lg);
+  font-size: 0.74rem;
+  color: var(--ink-light);
+}
+
+/* Sections */
+.h2b-section {
+  padding: var(--section-y) var(--section-x);
+  background: var(--surface-paper);
+}
+
+.h2b-section-ivory {
+  background: var(--surface-ivory);
+}
+
+.h2b-section-head {
+  margin-bottom: var(--space-2xl);
+}
+
+.h2b-section-head h2 {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--font-secondary);
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* Deux univers : cartes égales, Conseil en tête */
+.h2b-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+.h2b-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+  padding: var(--space-xl);
+  background: var(--surface-card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-card);
+}
+
+.h2b-card-main {
+  border-color: rgb(12 22 32 / 28%);
+  box-shadow: var(--shadow-card);
+}
+
+.h2b-card h3 {
+  margin: 0;
+  font-family: var(--font-secondary);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.h2b-card .h2b-label {
+  margin: 0;
+}
+
+.h2b-offers {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.h2b-offer {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--line-soft);
+}
+
+.h2b-offer h4 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.h2b-offer p {
+  margin: 0;
+  color: var(--ink-light);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.h2b-rows,
+.h2b-refs,
+.h2b-doors {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.h2b-rows li {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.h2b-rows strong {
+  font-family: var(--font-secondary);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.h2b-rows span {
+  color: var(--ink-light);
+  font-size: 0.9rem;
+}
+
+.h2b-products {
+  margin: auto 0 0;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line-soft);
+  color: var(--ink-light);
+  font-size: 0.88rem;
+}
+
+/* Réalisations : portfolio visuel */
+.h2b-refs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.h2b-refs li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.h2b-vis {
+  width: 100%;
+  margin: 0 0 var(--space-xs);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+}
+
+.h2b-vis img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.h2b-vis-text {
+  display: grid;
+  align-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-xl);
+  background: var(--surface-card);
+}
+
+.h2b-vis-text span {
+  font-family: var(--font-secondary);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.h2b-vis-text span:nth-child(2) {
+  color: var(--text-accent);
+}
+
+.h2b-badge {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid rgb(12 22 32 / 24%);
+  border-radius: var(--radius-full);
+  background: var(--surface-card);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.h2b-refs strong {
+  font-family: var(--font-secondary);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.h2b-refs li > span:not(.h2b-badge) {
+  color: var(--ink-light);
+  font-size: 0.88rem;
+}
+
+.h2b-refs li > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--btn-h);
+  margin-top: auto;
+  color: var(--text-accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.h2b-refs li > a:hover {
+  text-decoration: underline;
+}
+
+.h2b-source {
+  max-width: 62ch;
+  margin: var(--space-xl) 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ink-light);
+}
+
+/* Portes et étapes : listes filetées */
+.h2b-doors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-2xl);
+}
+
+.h2b-doors a {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  min-height: var(--btn-h);
+  padding: var(--space-lg) 2rem var(--space-lg) 0;
+  border-top: 1px solid var(--line-soft);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.h2b-doors a::after {
+  content: '→';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-accent);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.h2b-doors a:hover::after {
+  transform: translate(4px, -50%);
+}
+
+.h2b-doors strong {
+  font-size: 1.05rem;
+}
+
+.h2b-doors span {
+  color: var(--ink-light);
+  font-size: 0.88rem;
+}
+
+.h2b-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.h2b-steps li {
+  counter-increment: step;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.h2b-steps li::before {
+  content: '0' counter(step);
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--text-accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+/* Blocs hérités alignés sur le même système */
+#a-propos.about-block {
+  background: var(--surface-paper);
+  padding: var(--section-y) var(--section-x);
+}
+
+#a-propos .about-inner,
+#contact .contact-cta-band,
+#contact .contact-info {
+  max-width: var(--wrap-max);
+}
+
+#contact.contact {
+  background: var(--surface-ivory);
+  padding: var(--section-y) var(--section-x);
+}
+
+#contact .contact-cta-band {
+  background: var(--surface-card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-card);
+}
+
+#contact .contact-cta-band .btn-primary {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.h2b-hero a:focus-visible,
+.h2b-section a:focus-visible {
+  outline: 3px solid var(--text-accent);
+  outline-offset: 3px;
+}
+
+@media (width <= 900px) {
+  .h2b-refs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .h2b-refs li {
+    max-width: 520px;
+  }
+
+  .h2b-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 720px) {
+  .h2b-cards,
+  .h2b-doors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .h2b-card {
+    padding: var(--space-lg);
+  }
+
+  .h2b-actions .h2b-btn {
+    flex: 1 1 100%;
+  }
+
+  .h2b-visual {
+    margin-top: var(--space-xl);
+  }
+
+  .h2b-visual img {
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h2b-btn,
+  .h2b-doors a::after {
+    transition: none;
+  }
+}

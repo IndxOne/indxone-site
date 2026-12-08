@@ -30,7 +30,7 @@ function initContextualProjectLinks() {
   var isHome = window.location.pathname === "/" || window.location.pathname === "/index.html";
   if (isHome) return;
   var target = document.body.dataset.formContext === "collectivite" ? "/votre-idee/?type=collectivite" : "/votre-idee/";
-  document.querySelectorAll('a[href="/votre-idee"], a[href="/#contact"]').forEach((link) => {
+  document.querySelectorAll('a[href="/votre-idee"], a[href="/#contact"], .nav-cta, .nav-mobile-cta a').forEach((link) => {
     link.href = target;
   });
 }
@@ -87,6 +87,7 @@ function initMobileMenu() {
     mobileToggle.setAttribute("aria-expanded", "true");
     mobileToggle.setAttribute("aria-label", "Fermer le menu");
     document.body.classList.add("menu-open");
+    navLinks.querySelector("a")?.focus();
   };
 
   mobileToggle.addEventListener("click", function (e) {
@@ -114,11 +115,21 @@ function initMobileMenu() {
     }
   });
 
+  // Focus trap while the mobile menu is open: Tab cycles toggle -> links -> toggle.
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab" || mobileToggle.getAttribute("aria-expanded") !== "true") return;
+    const items = [mobileToggle, ...navLinks.querySelectorAll("a")];
+    const index = items.indexOf(document.activeElement);
+    const next = event.shiftKey ? (index <= 0 ? items.length - 1 : index - 1) : (index === items.length - 1 ? 0 : index + 1);
+    event.preventDefault();
+    items[next].focus();
+  });
+
+  // Current page (path links only; anchors of the home page are not "the current page").
+  const here = window.location.pathname.replace(/index\.html$/, "").replace(/\/?$/, "/");
   navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      navLinks.querySelectorAll("a").forEach((item) => item.removeAttribute("aria-current"));
-      link.setAttribute("aria-current", "page");
-    });
+    const url = new URL(link.href, window.location.origin);
+    if (!url.hash && url.pathname.replace(/\/?$/, "/") === here && here !== "/") link.setAttribute("aria-current", "page");
   });
 
   // Check viewport on resize
@@ -499,7 +510,7 @@ console.log("%c📧 contact@indxone.com | 📞 07 75 67 90 67", "color: #1B3A6B;
 // ============================================================
 function initStickyCta() {
   var cta = document.querySelector("[data-sticky-cta]");
-  var hero = document.querySelector(".hero-actions .btn-primary");
+  var hero = document.querySelector(".h2b-actions .h2b-btn-primary, .hero-actions .btn-primary");
   if (!cta || !hero || !("IntersectionObserver" in window)) return;
   var seen = new Map();
   var targets = [hero].concat(Array.from(document.querySelectorAll("#contact, .footer")));
