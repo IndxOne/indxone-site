@@ -64,6 +64,9 @@
   let startedAt = new Date().toISOString();
   let submissionId = createSubmissionId();
   let submitting = false;
+  const track = (name, props, callback) => (window.indxTrack ? window.indxTrack(name, props, callback) : false);
+  const selectedType = () => projectTypeMap[projectTypeChoices.find((choice) => choice.checked)?.value || ""];
+  let started = false;
   // true while the draft only holds values seeded from a link (no user edit yet).
   let seeded = false;
 
@@ -356,7 +359,14 @@
     button.addEventListener("click", () => {
       if (!validateStep(currentStep)) return;
       syncBranch();
-      if (currentStep === contactIndex) renderSummary();
+      if (currentStep === 0 && !started) {
+        started = true;
+        track("Parcours Demarre", { type: selectedType() });
+      }
+      if (currentStep === contactIndex) {
+        renderSummary();
+        track("Recapitulatif Atteint", { type: selectedType() });
+      }
       showStep(Math.min(reviewIndex, currentStep + 1));
     });
   });
@@ -384,10 +394,12 @@
     submitButton.textContent = "Envoi en cours…";
     status.textContent = "Votre demande est en cours d’envoi…";
     try {
+      const body = buildPayload();
+      const payloadType = body.project_type;
       const response = await fetch("/api/submit-idee", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(buildPayload()),
+        body: JSON.stringify(body),
       });
       const result = await response.json().catch(() => ({}));
       if (result.simulated) {
@@ -399,7 +411,15 @@
       try {
         localStorage.removeItem(STORAGE_KEY);
       } catch {}
-      window.location.assign("/merci/");
+      // Conversion : uniquement après confirmation réelle (jamais en simulation).
+      let moved = false;
+      const go = () => {
+        if (moved) return;
+        moved = true;
+        window.location.assign("/merci/");
+      };
+      if (track("Demande Envoyee", { type: payloadType }, go)) setTimeout(go, 800);
+      else go();
     } catch (error) {
       showError(error.message || "Connexion interrompue. Réessayez sans modifier votre demande.");
     } finally {
