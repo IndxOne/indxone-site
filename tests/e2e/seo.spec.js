@@ -5,6 +5,7 @@ const base = process.env.SEO_PREVIEW_URL || "http://localhost:8000";
 const routes = [
   "/",
   "/conseil/",
+  "/studio/",
   "/collectivites/",
   "/projets/",
   "/produits/",

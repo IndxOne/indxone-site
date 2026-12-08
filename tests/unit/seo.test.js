@@ -12,6 +12,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const pages = {
   "/": "index.html",
   "/conseil/": "conseil/index.html",
+  "/studio/": "studio/index.html",
   "/collectivites/": "collectivites/index.html",
   "/projets/": "projets/index.html",
   "/produits/": "produits/index.html",

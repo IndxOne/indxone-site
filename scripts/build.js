@@ -7,7 +7,7 @@ const { generateFavicons } = require("./generate-favicons");
 
 const ROOT = path.join(__dirname, "..");
 const HTML_FILES = ["index.html", "404.html"];
-const HTML_DIRS = ["conseil", "collectivites", "projets", "produits", "merci", "votre-idee", "accessibilite"];
+const HTML_DIRS = ["conseil", "studio", "collectivites", "projets", "produits", "merci", "votre-idee", "accessibilite"];
 const HTML_ROUTES = ["mentions-legales", "politique-confidentialite"];
 const ASSET_DIRS = ["js", "img", "fonts"];
 const ROOT_ASSETS = ["robots.txt", "sitemap.xml", "favicon.svg", "favicon.ico"];

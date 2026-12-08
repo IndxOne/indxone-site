@@ -1,0 +1,93 @@
+/* SITE-02D : page Studio et fil d'Ariane. Jetons et composants : home-v2.css, variables.css (SITE-02B-UX). */
+.studio-hero {
+  padding-bottom: var(--section-y);
+}
+
+.studio-points {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.studio-points li {
+  position: relative;
+  padding-left: 1.1rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.studio-points li::before {
+  content: '';
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 0.5rem;
+  height: 2px;
+  background: var(--text-accent);
+}
+
+.studio-final .h2b-wrap {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-md);
+  text-align: center;
+}
+
+.studio-final h2 {
+  margin: 0;
+  font-family: var(--font-secondary);
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.studio-final p {
+  margin: 0;
+  color: var(--ink-light);
+}
+
+.h2b-source .h2b-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--btn-h);
+}
+
+/* Fil d'Ariane (rattachement de /collectivites/ à Studio) */
+.breadcrumb {
+  max-width: var(--wrap-max);
+  margin: 0 auto;
+  padding: var(--space-md) var(--section-x) 0;
+  font-size: 0.8rem;
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-light);
+}
+
+.breadcrumb li {
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumb li + li::before {
+  content: '›';
+  margin-right: var(--space-xs);
+}
+
+.breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--btn-h);
+  color: var(--text-accent);
+  font-weight: 600;
+}

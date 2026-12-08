@@ -10,6 +10,7 @@ module.exports = {
         './merci/*.html',
         './accessibilite/*.html',
         './conseil/*.html',
+        './studio/*.html',
         './collectivites/*.html',
         './projets/*.html',
         './produits/*.html',
