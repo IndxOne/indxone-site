@@ -9,6 +9,7 @@ module.exports = {
         './_includes/*.html',
         './merci/*.html',
         './accessibilite/*.html',
+        './conseil/*.html',
         './collectivites/*.html',
         './projets/*.html',
         './produits/*.html',

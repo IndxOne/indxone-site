@@ -25,6 +25,7 @@ beforeEach(() => {
     "_includes",
     "css",
     "js",
+    "conseil",
     "collectivites",
     "projets",
     "produits",
@@ -80,7 +81,7 @@ describe("production build", () => {
     expect(manifest.display).toBe("browser");
     expect(manifest.icons.map((icon) => icon.sizes)).toEqual(["192x192", "512x512"]);
     for (const route of [
-      "index.html", "collectivites/index.html", "projets/index.html",
+      "index.html", "conseil/index.html", "collectivites/index.html", "projets/index.html",
       "produits/index.html", "votre-idee/index.html", "accessibilite/index.html",
       "mentions-legales/index.html", "politique-confidentialite/index.html",
       "merci/index.html", "404.html",
