@@ -1,0 +1,1426 @@
+# PR #10 release/site-tjm-500-preview @ 1a6cecb. Reference archive, not applied, diff relative to the PR merge-base.
+# Files kept: those holding the reusable residual (home hierarchy, ?type= entry, mobile hero). Pricing and offer lines (1490/3490/6490, TJM) must not be reused without a price decision.
+diff --git a/css/pages/home.css b/css/pages/home.css
+--- a/css/pages/home.css
++++ b/css/pages/home.css
+@@ -30,7 +30,7 @@
+ 
+ .project-types-grid {
+   display: grid;
+-  grid-template-columns: repeat(3, 1fr);
++  grid-template-columns: repeat(4, 1fr);
+   gap: var(--space-lg);
+   max-width: 1180px;
+   margin-left: auto;
+@@ -181,6 +181,13 @@
+   margin: 0;
+ }
+ 
++.contact-cta-band .contact-rate {
++  flex-basis: 100%;
++  font-size: 0.85rem;
++  font-weight: 400;
++  color: var(--text-secondary);
++}
++
+ .services {
+   background: var(--bg-secondary);
+   padding: var(--space-3xl) var(--space-lg);
+@@ -526,3 +533,104 @@
+   border-color: var(--gold);
+   color: var(--ink);
+ }
++
++/* Hero mobile-first (390×844) : message, CTA, une preuve */
++@media (width <= 640px) {
++  .hero {
++    padding: var(--space-3xl) var(--space-lg) var(--space-2xl);
++    align-items: flex-start;
++    text-align: left;
++    min-height: calc(100svh - 64px);
++    justify-content: center;
++  }
++
++  .hero::after,
++  .hero-sub,
++  .dispo-card {
++    display: none;
++  }
++
++  .hero h1 {
++    font-size: clamp(2.2rem, 10vw, 2.6rem);
++  }
++
++  .hero p {
++    margin-bottom: var(--space-xl);
++  }
++
++  .hero-actions {
++    flex-direction: column;
++    width: 100%;
++    gap: var(--space-sm);
++    margin-bottom: var(--space-xl);
++  }
++
++  .hero-actions a {
++    min-height: 48px;
++    justify-content: center;
++    text-align: center;
++  }
++
++  .hero-stats-compact {
++    width: 100% !important;
++    gap: var(--space-sm);
++  }
++
++  .hero-stats-compact .h-stat:nth-child(n + 2) {
++    display: none;
++  }
++}
++
++/* Bloc Terrain : 3 preuves, sans JS */
++.terrain {
++  background: var(--bg-primary);
++  padding: var(--space-2xl) var(--space-lg);
++}
++
++.terrain > .section-label,
++.terrain > h2,
++.terrain-list {
++  max-width: 1180px;
++  margin-left: auto;
++  margin-right: auto;
++}
++
++.terrain-list {
++  list-style: none;
++  padding: 0;
++  display: grid;
++  gap: var(--space-md);
++  margin-top: var(--space-lg);
++}
++
++.terrain-list li {
++  display: grid;
++  gap: var(--space-xs);
++  padding: var(--space-lg);
++  border: 1px solid var(--border);
++  border-radius: var(--radius-xl);
++  background: var(--card-bg);
++}
++
++.terrain-list strong {
++  font-size: 1.1rem;
++  color: var(--text-primary);
++}
++
++.terrain-list span {
++  color: var(--text-secondary);
++}
++
++.terrain-list a {
++  color: var(--blue);
++  display: inline-flex;
++  align-items: center;
++  min-height: 44px;
++  font-weight: 600;
++}
++
++@media (width >= 768px) {
++  .terrain-list {
++    grid-template-columns: repeat(3, 1fr);
++  }
++}
+diff --git a/index.html b/index.html
+--- a/index.html
++++ b/index.html
+@@ -3,13 +3,14 @@
+   <head>
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width,initial-scale=1" />
+-    <title>INDXONE — Donnons vie à votre idée</title>
+-    <meta name="description" content="INDXONE transforme vos idées en sites, applications et outils utiles, de la clarification à la mise en ligne." />
++    <link rel="canonical" href="https://indxone.com/" />
++    <title>INDXONE — Chef de projet SI &amp; AMOA</title>
++    <meta name="description" content="Cadrage, pilotage et transformation des projets SI. ERP, CRM, Microsoft 365, processus métiers et automatisation." />
+     <meta name="author" content="Koffi NIAMKEY - INDXONE" />
+     <meta property="og:type" content="website" />
+     <meta property="og:url" content="https://indxone.com/" />
+-    <meta property="og:title" content="INDXONE — Donnons vie à votre idée" />
+-    <meta property="og:description" content="Un accompagnement clair pour transformer une idée en solution réellement utilisable." />
++    <meta property="og:title" content="INDXONE — Chef de projet SI &amp; AMOA" />
++    <meta property="og:description" content="Cadrage, pilotage et transformation des projets SI, de l'expression du besoin à la mise en production." />
+     <meta property="og:image" content="https://indxone.com/img/icon-ix.png" />
+     <meta property="og:site_name" content="INDXONE" />
+     <meta property="og:locale" content="fr_FR" />
+@@ -20,55 +21,61 @@
+     <link rel="stylesheet" href="/css/style.css" />
+     <link rel="alternate" hreflang="fr" href="https://indxone.com/" />
+     <link rel="alternate" hreflang="x-default" href="https://indxone.com/" />
+-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"INDXONE","url":"https://indxone.com/","description":"Accompagnement numérique de l'idée à la mise en ligne."}</script>
++    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"INDXONE","url":"https://indxone.com/","description":"Cadrage, pilotage et transformation des projets SI."}</script>
+   </head>
+   <body>
+     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+     <!--#include file="_includes/nav.html" -->
+ 
+     <section class="hero" id="main-content" aria-label="Présentation et disponibilité">
+       <div class="hero-status">Disponible</div>
+-      <div class="hero-sub">Mariage, activité, site, application ou idée encore floue</div>
+-      <h1>Donnons vie à votre idée.</h1>
+-      <p>Racontez-moi simplement ce que vous imaginez. Je vous aiderai à lui donner vie, étape par étape, jusqu'à la mise en ligne.</p>
+-      <div class="hero-actions"><a href="/votre-idee" class="btn-primary">Racontez votre idée →</a><a href="/projets/" class="btn-ghost">Voir les réalisations →</a></div>
++      <div class="hero-sub">Conseil · Pilotage · Mise en service</div>
++      <h1>Vos projets numériques, bien pilotés.</h1>
++      <p>Je vous aide à clarifier votre besoin, choisir les bonnes solutions et mener votre projet jusqu’à sa mise en service.</p>
++      <div class="hero-actions"><a href="/votre-idee" class="btn-primary">Échangeons sur votre projet →</a><a href="/projets/" class="btn-ghost">Voir les réalisations →</a></div>
+       <div class="hero-stats hero-stats-compact"><div class="h-stat"><strong>30+</strong><span>Projets menés</span></div><div class="h-stat"><strong>5 ans</strong><span>Pilotage de projets</span></div><div class="h-stat"><strong>Aisne</strong><span>Île-de-France · À distance</span></div></div>
+-      <div class="dispo-card"><div class="dispo-item"><div class="label">Statut</div><div class="value green">● Disponible</div></div><div class="dispo-item"><div class="label">Localisation</div><div class="value">Aisne · Île-de-France · À distance</div></div><div class="dispo-item"><div class="label">Tarif consultant</div><div class="value gold">Sur devis</div></div><div class="dispo-item"><div class="label">Démarrage</div><div class="value">Immédiat</div></div></div>
++      <div class="dispo-card"><div class="dispo-item"><div class="label">Statut</div><div class="value green">● Disponible</div></div><div class="dispo-item"><div class="label">Localisation</div><div class="value">Aisne · Île-de-France · À distance</div></div><div class="dispo-item"><div class="label">Tarif consultant</div><div class="value gold">À partir de 500 € HT / jour</div></div><div class="dispo-item"><div class="label">Démarrage</div><div class="value">Immédiat</div></div></div>
+     </section>
+ 
+     <section class="project-types" id="votre-projet" aria-label="Types de projets accompagnés">
+-      <div class="section-label">Votre point de départ</div><h2>Quel que soit votre point de départ</h2><p class="section-sub">Un parcours simple pour passer d'une intention à une solution utile.</p>
+-      <div class="project-types-grid"><a class="project-type-card" href="/votre-idee?type=mariage"><span class="project-type-icon">✦</span><strong>Mariage ou événement</strong><small>Informer, partager et faire vivre un moment.</small></a><a class="project-type-card" href="/votre-idee?type=site"><span class="project-type-icon">○</span><strong>Site internet</strong><small>Présenter une activité, une association ou un projet.</small></a><a class="project-type-card" href="/votre-idee?type=application"><span class="project-type-icon">□</span><strong>Application</strong><small>Simplifier une action pour vos clients ou équipes.</small></a></div>
++      <div class="section-label">Votre point de départ</div><h2>Par où commencer ?</h2><p class="section-sub">Quatre façons simples de démarrer.</p>
++      <div class="project-types-grid"><a class="project-type-card" href="/votre-idee?type=pilotage"><span class="project-type-icon">✦</span><strong>J’ai un projet</strong><small>Un projet à cadrer ou à faire avancer.</small></a><a class="project-type-card" href="/votre-idee?type=besoin"><span class="project-type-icon">○</span><strong>J’ai besoin d’y voir clair</strong><small>Un besoin à clarifier avant de choisir une solution.</small></a><a class="project-type-card" href="/votre-idee?type=solution"><span class="project-type-icon">□</span><strong>Je veux créer une solution</strong><small>Un site, une application ou un outil à concevoir.</small></a><a class="project-type-card" href="/votre-idee?type=processus"><span class="project-type-icon">↗</span><strong>Je veux automatiser une tâche</strong><small>Des tâches ou des outils à connecter.</small></a></div>
+     </section>
+ 
++    <section class="terrain" id="terrain" aria-labelledby="terrain-title">
++      <div class="section-label">Sur le terrain</div><h2 id="terrain-title">Des résultats déjà en ligne</h2>
++      <ul class="terrain-list">
++        <li><strong>Commune en ligne</strong><span>Site officiel de Mons-en-Laonnois (02), en ligne. Offre Essentiel : 48 h après réception des contenus.</span><a href="/collectivites/">Offre Collectivités →</a></li>
++        <li><strong>Transformation SI en PME industrielle</strong><span>Outils, processus et usages numériques.</span><a href="/projets/">Voir le projet →</a></li>
++        <li><strong>IndxOne Hub</strong><span>Produit actif : missions, facturation et trésorerie, local-first, sans compte.</span><a href="https://hub.indxone.com" target="_blank" rel="noopener noreferrer">Ouvrir le Hub ↗</a></li>
++      </ul>
++    </section>
++
++    <section class="about-block" id="a-propos" aria-label="À propos"><div class="section-label">Qui je suis</div><div class="about-inner"><div><h2>Koffi N., chef de projet SI &amp; AMOA</h2><p>Je pilote vos projets et je construis les solutions moi-même : clarification, coordination et exécution jusqu'à la mise en production. Vous parlez à la même personne du premier échange à la livraison.</p></div></div></section>
++
++    <section class="contact" id="contact" aria-label="Contact guidé"><div class="section-label">Parlons-nous</div><div class="contact-cta-band"><h2>Échangeons sur votre projet</h2><p>Quelques questions suffisent pour cadrer votre besoin. Réponse sous 24h ouvrées.</p><a href="/votre-idee" class="btn-primary">Échangeons sur votre projet →</a><p class="contact-rate">À partir de 500 € HT / jour</p></div><div class="contact-info"><div class="contact-links"><a href="tel:+33775679067" class="contact-link"><span class="icon">📞</span>07 75 67 90 67</a><a href="mailto:contact@indxone.com" class="contact-link"><span class="icon">✉️</span>contact@indxone.com</a></div></div></section>
++
+     <section class="approach" id="accompagnement" aria-label="Manière d'accompagner">
+       <div class="section-label">La manière d'avancer</div><h2>Une méthode simple, du premier mot au lancement</h2>
+-      <div class="approach-steps"><div class="approach-step"><span class="approach-step-index">01</span><h3>Vous racontez votre idée</h3><p>Le besoin, le contexte et ce que vous aimeriez rendre possible.</p></div><div class="approach-step"><span class="approach-step-index">02</span><h3>Nous clarifions l'essentiel</h3><p>Les priorités, les personnes concernées et le bon périmètre.</p></div><div class="approach-step"><span class="approach-step-index">03</span><h3>Je propose une direction</h3><p>Une trajectoire lisible, un budget et des prochaines étapes.</p></div><div class="approach-step"><span class="approach-step-index">04</span><h3>Nous mettons en ligne</h3><p>Par étapes courtes et vérifiables, jusqu'à ce que ce soit utilisable.</p></div></div>
++      <div class="approach-steps"><div class="approach-step"><span class="approach-step-index">01</span><h3>Vous exposez votre besoin</h3><p>Le besoin, le contexte et ce que vous aimeriez rendre possible.</p></div><div class="approach-step"><span class="approach-step-index">02</span><h3>Nous clarifions l'essentiel</h3><p>Les priorités, les personnes concernées et le bon périmètre.</p></div><div class="approach-step"><span class="approach-step-index">03</span><h3>Je propose une direction</h3><p>Une trajectoire lisible, un budget et des prochaines étapes.</p></div><div class="approach-step"><span class="approach-step-index">04</span><h3>Nous mettons en service</h3><p>Par étapes courtes et vérifiables, jusqu'à ce que ce soit utilisable.</p></div></div>
+     </section>
+ 
+     <section class="services" id="services" aria-label="Offres principales">
+       <div class="section-label">Mes offres</div><h2>Trois façons d'avancer</h2><p class="section-sub">Des résultats concrets, avec les outils adaptés au besoin.</p>
+       <div class="services-grid">
+-        <article class="service-card"><div class="service-icon" aria-hidden="true">◌</div><h3>Audit &amp; architecture</h3><p>Clarifier votre système d'information, vos priorités et la trajectoire la plus utile.</p><p class="service-tools-note">Outils selon besoin : Microsoft 365, Power Platform, Azure.</p><div class="service-price">Dès <strong>1 500 €</strong></div><a href="/votre-idee?type=organisation" class="service-link">Obtenir une estimation →</a></article>
+-        <article class="service-card"><div class="service-icon" aria-hidden="true">↗</div><h3>Automatisation</h3><p>Automatiser les tâches, connecter les applications et rendre les décisions plus simples.</p><p class="service-tools-note">Outils selon besoin : Power Platform, Make, n8n.</p><div class="service-price">Tarif ajusté au périmètre</div><a href="/votre-idee?type=activite" class="service-link">Obtenir une estimation →</a></article>
+-        <article class="service-card featured"><div class="kit-badge" aria-hidden="true">★ Offre structurée</div><h3>Kit de lancement</h3><p>Un accompagnement concret pour passer de l'idée à une première version utilisable, avec 6 jours répartis sur 8 semaines.</p><div class="kit-tiers"><div class="kit-tier"><div class="kit-tier-name">Essentiel</div><div class="kit-tier-price">Dès 1 200 €</div></div><div class="kit-tier"><div class="kit-tier-name">Lancement</div><div class="kit-tier-price">Sur devis</div></div><div class="kit-tier"><div class="kit-tier-name">Pilotage complet</div><div class="kit-tier-price">Sur devis</div></div></div><p class="kit-pricing-note">Tarif ajusté au périmètre.</p><a href="/votre-idee" class="service-link">Obtenir une estimation →</a></article>
++        <article class="service-card"><div class="service-icon" aria-hidden="true">◌</div><h3>Audit &amp; architecture</h3><p>Clarifier votre système d'information, vos priorités et la trajectoire la plus utile.</p><p class="service-tools-note">Outils selon besoin : Microsoft 365, Power Platform, Azure.</p><div class="service-price">Dès <strong>1 500 €</strong></div><a href="/votre-idee?type=besoin" class="service-link">Obtenir une estimation →</a></article>
++        <article class="service-card"><div class="service-icon" aria-hidden="true">↗</div><h3>Automatisation</h3><p>Automatiser les tâches, connecter les applications et rendre les décisions plus simples.</p><p class="service-tools-note">Outils selon besoin : Power Platform, Make, n8n.</p><div class="service-price">Tarif ajusté au périmètre</div><a href="/votre-idee?type=processus" class="service-link">Obtenir une estimation →</a></article>
++        <article class="service-card featured"><div class="kit-badge" aria-hidden="true">★ Offre structurée</div><h3>Kit de lancement</h3><p>Un accompagnement pour passer de l'idée à une première version utilisable. Le nombre de jours et le calendrier sont définis dans votre devis.</p><div class="kit-tiers"><div class="kit-tier"><div class="kit-tier-name">Essentiel</div><div class="kit-tier-price">Dès 1 200 €</div></div><div class="kit-tier"><div class="kit-tier-name">Lancement</div><div class="kit-tier-price">Sur devis</div></div><div class="kit-tier"><div class="kit-tier-name">Pilotage complet</div><div class="kit-tier-price">Sur devis</div></div></div><p class="kit-pricing-note">Chaque formule possède son propre périmètre, précisé au devis.</p><a href="/votre-idee" class="service-link">Obtenir une estimation →</a></article>
+       </div>
+     </section>
+ 
+-    <section class="projets" id="projets" aria-label="Projets et réalisations">
+-      <div class="section-label">Réalisations</div><h2>Des projets utiles, du terrain au numérique</h2><p class="section-sub">Menés en CDI, en mission ou en accompagnement — avec une attention constante portée à l'usage.</p>
+-      <div class="bento bento-home"><article class="bento-card metric-card"><span class="bc-icon" aria-hidden="true">⌂</span><div class="bc-title">Des communes mieux outillées</div><div class="bc-desc">Un socle numérique clair et accessible pour informer les habitants et faciliter la gestion au quotidien.</div><div class="bc-impact"><strong>Collectivités</strong>Sites utiles, accessibles et déployables rapidement.</div><a href="/collectivites/" class="bc-link">Voir l'offre Collectivités →</a></article><article class="bento-card mid-card"><span class="bc-icon" aria-hidden="true">◎</span><div class="bc-title">Un environnement de travail plus fluide</div><div class="bc-desc">Accompagnement d'équipes dans l'évolution de leurs outils, de leurs échanges et de leurs habitudes de travail.</div><div class="bc-impact"><strong>Organisation</strong>Coordination, adoption et continuité d'activité.</div><a href="/projets/" class="bc-link">Voir le projet →</a></article><article class="bento-card mid-dark"><span class="bc-icon" aria-hidden="true">◇</span><div class="bc-title">TAGA, une mobilité plus inclusive</div><div class="bc-desc">Une expérience de mobilité pensée pour les usages locaux, avec une attention portée à la confiance et à la sécurité.</div><div class="bc-impact"><strong>Produit en construction</strong>Conception produit, parcours mobile et terrain.</div><a href="/projets/" class="bc-link">Voir le projet →</a></article></div>
+-    </section>
+-
+     <section class="corporate-section corporate-lab" id="lab" aria-label="Produits IndxOne">
+       <div class="section-label">Produits IndxOne</div><h2>Des outils que nous construisons pour de vrai</h2><p class="section-sub">Des expériences sobres, locales par défaut et pensées pour résoudre un besoin précis.</p>
+       <div class="corporate-product-grid"><article class="corporate-product corporate-product-featured"><span class="corporate-product-status">Produit actif</span><h3>IndxOne Hub</h3><p>Un cockpit indépendant pour centraliser missions, facturation, trésorerie et décisions quotidiennes.</p><div class="corporate-product-actions"><a href="https://hub.indxone.com" target="_blank" rel="noopener noreferrer" class="corporate-link">Découvrir le Hub ↗</a><span>Local-first · sans compte obligatoire</span></div></article><article class="corporate-product"><span class="corporate-product-status">En construction</span><h3>TAGA</h3><p>Une expérience de mobilité pensée pour les usages locaux et une mobilité plus inclusive.</p></article><article class="corporate-product"><span class="corporate-product-status">Produit actif</span><h3>Carnet</h3><p>Le compagnon local-first pour noter, calculer et organiser l'essentiel sans compte.</p><div class="corporate-product-actions"><a href="https://carnet.indxone.com" target="_blank" rel="noopener noreferrer" class="corporate-link">Ouvrir Carnet ↗</a></div></article></div>
+     </section>
+ 
+-    <section class="about-block" id="a-propos" aria-label="À propos"><div class="section-label">Qui je suis</div><div class="about-inner"><div><h2>Koffi N., fondateur d'INDXONE</h2><p>Je pilote vos projets et je construis les solutions moi-même : clarification, coordination et exécution jusqu'à la mise en ligne. Vous parlez à la même personne du premier échange à la livraison.</p></div></div></section>
+-
+-    <section class="contact" id="contact" aria-label="Contact guidé"><div class="section-label">Parlons-nous</div><div class="contact-cta-band"><h2>Racontez votre idée</h2><p>Quelques questions suffisent pour clarifier votre point de départ. Réponse sous 24h ouvrées.</p><a href="/votre-idee" class="btn-primary">Obtenir une estimation →</a></div><div class="contact-info"><div class="contact-links"><a href="tel:+33775679067" class="contact-link"><span class="icon">📞</span>07 75 67 90 67</a><a href="mailto:contact@indxone.com" class="contact-link"><span class="icon">✉️</span>contact@indxone.com</a></div></div></section>
+-
++    <a href="/votre-idee" class="btn-primary sticky-cta" data-sticky-cta>Échangeons sur votre projet →</a>
++    <!--#include file="_includes/form-schema.html" -->
+     <!--#include file="_includes/footer.html" -->
+     <!--#include file="_includes/analytics.html" -->
+   </body>
+diff --git a/js/main.js b/js/main.js
+--- a/js/main.js
++++ b/js/main.js
+@@ -6,28 +6,27 @@
+ // ============================================================
+ // DOM Ready
+ // ============================================================
+-document.addEventListener('DOMContentLoaded', function() {
++document.addEventListener("DOMContentLoaded", function () {
+   initRevealAnimations();
+   initMobileMenu();
+   initContextualProjectLinks();
+   initFormEnhancements();
+   initSmoothScroll();
+   initIntersectionObservers();
+-  
++  initStickyCta();
++
+   // Auto-init FAQ on page load
+-  document.querySelectorAll('.faq-q').forEach((q) => {
+-    q.addEventListener('click', function() {
+-      this.closest('.faq-item').classList.toggle('open');
++  document.querySelectorAll(".faq-q").forEach((q) => {
++    q.addEventListener("click", function () {
++      this.closest(".faq-item").classList.toggle("open");
+     });
+   });
+ });
+ 
+ function initContextualProjectLinks() {
+-  var isHome = window.location.pathname === '/' || window.location.pathname === '/index.html';
++  var isHome = window.location.pathname === "/" || window.location.pathname === "/index.html";
+   if (isHome) return;
+-  var target = document.body.dataset.formContext === 'collectivite'
+-    ? '/votre-idee/?type=collectivite'
+-    : '/votre-idee/';
++  var target = document.body.dataset.formContext === "collectivite" ? "/votre-idee/?type=collectivite" : "/votre-idee/";
+   document.querySelectorAll('a[href="/votre-idee"], a[href="/#contact"]').forEach((link) => {
+     link.href = target;
+   });
+@@ -37,87 +36,90 @@ function initContextualProjectLinks() {
+ // Reveal Animations
+ // ============================================================
+ function initRevealAnimations() {
+-  const revealElements = document.querySelectorAll('.reveal');
+-  
+-  if ('IntersectionObserver' in window) {
+-    const revealObserver = new IntersectionObserver((entries) => {
+-      entries.forEach((entry) => {
+-        if (entry.isIntersecting) {
+-          entry.target.classList.add('in');
+-          revealObserver.unobserve(entry.target);
+-        }
+-      });
+-    }, {
+-      threshold: 0.06,
+-      rootMargin: '0px 0px -20px 0px'
+-    });
++  const revealElements = document.querySelectorAll(".reveal");
++
++  if ("IntersectionObserver" in window) {
++    const revealObserver = new IntersectionObserver(
++      (entries) => {
++        entries.forEach((entry) => {
++          if (entry.isIntersecting) {
++            entry.target.classList.add("in");
++            revealObserver.unobserve(entry.target);
++          }
++        });
++      },
++      {
++        threshold: 0.06,
++        rootMargin: "0px 0px -20px 0px",
++      }
++    );
+ 
+     revealElements.forEach((el) => revealObserver.observe(el));
+   } else {
+     // Fallback for browsers without IntersectionObserver
+-    revealElements.forEach((el) => el.classList.add('in'));
++    revealElements.forEach((el) => el.classList.add("in"));
+   }
+ }
+ 
+ // ============================================================
+ // Mobile Menu
+ // ============================================================
+ function initMobileMenu() {
+-  const mobileToggle = document.querySelector('.mobile-menu-toggle');
+-  const navLinks = document.querySelector('.nav-links');
+-  const backdrop = document.querySelector('.mobile-menu-backdrop');
++  const mobileToggle = document.querySelector(".mobile-menu-toggle");
++  const navLinks = document.querySelector(".nav-links");
++  const backdrop = document.querySelector(".mobile-menu-backdrop");
+ 
+   if (!mobileToggle || !navLinks) return;
+ 
+   const closeMenu = (restoreFocus = false) => {
+-    navLinks.setAttribute('data-open', 'false');
+-    mobileToggle.setAttribute('aria-expanded', 'false');
+-    mobileToggle.setAttribute('aria-label', 'Menu');
+-    document.body.classList.remove('menu-open');
++    navLinks.setAttribute("data-open", "false");
++    mobileToggle.setAttribute("aria-expanded", "false");
++    mobileToggle.setAttribute("aria-label", "Menu");
++    document.body.classList.remove("menu-open");
+     if (restoreFocus) mobileToggle.focus();
+   };
+ 
+   const openMenu = () => {
+-    navLinks.setAttribute('data-open', 'true');
+-    mobileToggle.setAttribute('aria-expanded', 'true');
+-    mobileToggle.setAttribute('aria-label', 'Fermer le menu');
+-    document.body.classList.add('menu-open');
++    navLinks.setAttribute("data-open", "true");
++    mobileToggle.setAttribute("aria-expanded", "true");
++    mobileToggle.setAttribute("aria-label", "Fermer le menu");
++    document.body.classList.add("menu-open");
+   };
+ 
+-  mobileToggle.addEventListener('click', function(e) {
++  mobileToggle.addEventListener("click", function (e) {
+     e.preventDefault();
+-    const isExpanded = this.getAttribute('aria-expanded') === 'true';
++    const isExpanded = this.getAttribute("aria-expanded") === "true";
+     if (isExpanded) closeMenu();
+     else openMenu();
+   });
+ 
+   // Close menu on link click
+-  const navLinksAll = document.querySelectorAll('.nav-links a');
++  const navLinksAll = document.querySelectorAll(".nav-links a");
+   navLinksAll.forEach((link) => {
+-    link.addEventListener('click', function() {
++    link.addEventListener("click", function () {
+       if (window.innerWidth <= 768) {
+         closeMenu(true);
+       }
+     });
+   });
+ 
+-  backdrop?.addEventListener('click', () => closeMenu(true));
++  backdrop?.addEventListener("click", () => closeMenu(true));
+ 
+-  document.addEventListener('keydown', (event) => {
+-    if (event.key === 'Escape' && mobileToggle.getAttribute('aria-expanded') === 'true') {
++  document.addEventListener("keydown", (event) => {
++    if (event.key === "Escape" && mobileToggle.getAttribute("aria-expanded") === "true") {
+       closeMenu(true);
+     }
+   });
+ 
+-  navLinks.querySelectorAll('a').forEach((link) => {
+-    link.addEventListener('click', () => {
+-      navLinks.querySelectorAll('a').forEach((item) => item.removeAttribute('aria-current'));
+-      link.setAttribute('aria-current', 'page');
++  navLinks.querySelectorAll("a").forEach((link) => {
++    link.addEventListener("click", () => {
++      navLinks.querySelectorAll("a").forEach((item) => item.removeAttribute("aria-current"));
++      link.setAttribute("aria-current", "page");
+     });
+   });
+ 
+   // Check viewport on resize
+-  window.addEventListener('resize', function() {
++  window.addEventListener("resize", function () {
+     if (window.innerWidth > 768) {
+       closeMenu();
+     }
+@@ -128,16 +130,16 @@ function initMobileMenu() {
+ // Form Enhancements (AJAX + error/success states)
+ // ============================================================
+ function initFormEnhancements() {
+-  var forms = document.querySelectorAll('form[data-netlify]');
++  var forms = document.querySelectorAll("form[data-netlify]");
+ 
+   forms.forEach(function (form) {
+     // Le parcours guidé possède son propre payload et son propre endpoint.
+     // Ne pas lui appliquer le gestionnaire générique du formulaire contact.
+-    if (form.dataset.customSubmit === 'true') return;
++    if (form.dataset.customSubmit === "true") return;
+ 
+     var loadingText = '<span class="spinner"></span> Envoi en cours\u2026';
+-    var successText = 'Envoy\u00e9 \u2713';
+-    var errorText = 'Erreur \u2014 r\u00e9essayer';
++    var successText = "Envoy\u00e9 \u2713";
++    var errorText = "Erreur \u2014 r\u00e9essayer";
+ 
+     var submitBtn = form.querySelector('button[type="submit"]') || form.querySelector('input[type="submit"]');
+     if (!submitBtn) return;
+@@ -147,77 +149,104 @@ function initFormEnhancements() {
+     // Inject hidden timing field for antispam
+     var startedField = form.querySelector('input[name="started_at"]');
+     if (!startedField) {
+-      startedField = document.createElement('input');
+-      startedField.type = 'hidden';
+-      startedField.name = 'started_at';
++      startedField = document.createElement("input");
++      startedField.type = "hidden";
++      startedField.name = "started_at";
+       form.appendChild(startedField);
+     }
+     startedField.value = new Date().toISOString();
+ 
+     // Inject hidden lang field
+     var langField = form.querySelector('input[name="lang"]');
+     if (!langField) {
+-      langField = document.createElement('input');
+-      langField.type = 'hidden';
+-      langField.name = 'lang';
++      langField = document.createElement("input");
++      langField.type = "hidden";
++      langField.name = "lang";
+       form.appendChild(langField);
+     }
+-    langField.value = 'fr';
++    langField.value = document.documentElement.lang === "en" ? "en" : "fr";
+ 
+     // Remove display:none honeypot visual (kept hidden)
+     var botField = form.querySelector('input[name="bot_field"]');
+     if (botField) {
+-      botField.setAttribute('tabindex', '-1');
+-      botField.setAttribute('autofocus', 'false');
++      botField.setAttribute("tabindex", "-1");
++      botField.setAttribute("autofocus", "false");
+     }
+ 
+-    form.addEventListener('submit', function (e) {
++    form.addEventListener("submit", function (e) {
+       // Prevent native submission — use AJAX
+       e.preventDefault();
+ 
+       // Guard: already submitting
+       if (submitBtn.disabled) return;
+       submitBtn.disabled = true;
+       submitBtn.innerHTML = loadingText;
+-      submitBtn.style.opacity = '0.7';
++      submitBtn.style.opacity = "0.7";
+ 
+       // Clear previous errors
+-      var prevError = form.querySelector('.form-error');
++      var prevError = form.querySelector(".form-error");
+       if (prevError) prevError.remove();
+ 
+       // Collect form data
+       var formData = new FormData(form);
+       var payload = {};
++      var submissionId = form.dataset.submissionId || crypto.randomUUID();
++      form.dataset.submissionId = submissionId;
+       formData.forEach(function (value, key) {
+         payload[key] = value;
+       });
+ 
++      payload.submission_id = submissionId;
++      payload.created_at = new Date().toISOString();
++      payload.consent = form.querySelector('[name="consent"]')?.checked === true;
++
+       // Determine endpoint
+-      var endpoint = '/api/contact';
++      var endpoint = "/api/contact";
+ 
+       fetch(endpoint, {
+-        method: 'POST',
+-        headers: { 'Content-Type': 'application/json' },
++        method: "POST",
++        headers: { "Content-Type": "application/json" },
+         body: JSON.stringify(payload),
+       })
+         .then(function (resp) {
+           if (!resp.ok) {
+-            return resp.json().catch(function () {
+-              return { error: 'Erreur serveur' };
+-            }).then(function (data) {
+-              throw new Error(data.error || data.details ? data.details.join(', ') : 'Erreur ' + resp.status);
+-            });
++            return resp
++              .json()
++              .catch(function () {
++                return { error: "Erreur serveur" };
++              })
++              .then(function (data) {
++                throw new Error(
++                  Array.isArray(data.details) && data.details.length
++                    ? data.details.join(", ")
++                    : data.error || "Erreur " + resp.status
++                );
++              });
+           }
+           return resp.json();
+         })
+-        .then(function () {
++        .then(function (result) {
++          if (result.simulated) {
++            submitBtn.disabled = false;
++            submitBtn.innerHTML = originalText;
++            submitBtn.style.opacity = "1";
++            var notice = document.createElement("p");
++            notice.className = "form-error";
++            notice.setAttribute("role", "status");
++            notice.textContent =
++              "Mode Preview : validation réussie, aucune demande envoyée. Vos réponses restent dans ce formulaire.";
++            form.appendChild(notice);
++            return;
++          }
++          if (!result.ok) throw new Error(result.error || "La demande n’a pas été envoyée.");
++          delete form.dataset.submissionId;
+           // Success
+           submitBtn.innerHTML = successText;
+-          submitBtn.style.opacity = '1';
+-          submitBtn.style.background = 'var(--green, #2a7a4b)';
++          submitBtn.style.opacity = "1";
++          submitBtn.style.background = "var(--green, #2a7a4b)";
+ 
+           // Redirect to thank-you page after short delay
+-          var redirectUrl = '/merci';
++          var redirectUrl = "/merci";
+           setTimeout(function () {
+             window.location.href = redirectUrl;
+           }, 800);
+@@ -226,20 +255,21 @@ function initFormEnhancements() {
+           // Error — re-enable form
+           submitBtn.disabled = false;
+           submitBtn.innerHTML = errorText;
+-          submitBtn.style.opacity = '1';
+-          submitBtn.style.background = 'var(--red, #c0392b)';
++          submitBtn.style.opacity = "1";
++          submitBtn.style.background = "var(--red, #c0392b)";
+ 
+           // Show error message below button
+-          var errorDiv = document.createElement('div');
+-          errorDiv.className = 'form-error';
+-          errorDiv.setAttribute('role', 'alert');
+-          errorDiv.textContent = err.message || 'Une erreur est survenue. R\u00e9essayez ou contactez-nous directement.';
++          var errorDiv = document.createElement("div");
++          errorDiv.className = "form-error";
++          errorDiv.setAttribute("role", "alert");
++          errorDiv.textContent =
++            err.message || "Une erreur est survenue. R\u00e9essayez ou contactez-nous directement.";
+           form.appendChild(errorDiv);
+ 
+           // Reset button after 4s
+           setTimeout(function () {
+             submitBtn.innerHTML = originalText;
+-            submitBtn.style.background = '';
++            submitBtn.style.background = "";
+           }, 4000);
+         });
+     });
+@@ -260,25 +290,25 @@ function initFormEnhancements() {
+ function initSmoothScroll() {
+   // Handle anchor links
+   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+-    anchor.addEventListener('click', function(e) {
+-      const href = this.getAttribute('href');
+-      if (href === '#') return;
++    anchor.addEventListener("click", function (e) {
++      const href = this.getAttribute("href");
++      if (href === "#") return;
+ 
+       const target = document.querySelector(href);
+       if (target) {
+         e.preventDefault();
+-        
++
+         // Calculate position with navbar offset
+-        const navHeight = document.querySelector('.nav')?.offsetHeight || 0;
++        const navHeight = document.querySelector(".nav")?.offsetHeight || 0;
+         const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+ 
+         window.scrollTo({
+           top: targetPosition,
+-          behavior: 'smooth'
++          behavior: "smooth",
+         });
+ 
+         // Focus for accessibility
+-        target.setAttribute('tabindex', '-1');
++        target.setAttribute("tabindex", "-1");
+         target.focus();
+       }
+     });
+@@ -290,40 +320,46 @@ function initSmoothScroll() {
+ // ============================================================
+ function initIntersectionObservers() {
+   // Lazy load images
+-  const lazyImages = document.querySelectorAll('img[data-src]');
+-  
+-  if ('IntersectionObserver' in window && lazyImages.length > 0) {
+-    const imageObserver = new IntersectionObserver((entries) => {
+-      entries.forEach((entry) => {
+-        if (entry.isIntersecting) {
+-          const img = entry.target;
+-          img.src = img.dataset.src;
+-          img.removeAttribute('data-src');
+-          imageObserver.unobserve(img);
+-        }
+-      });
+-    }, {
+-      rootMargin: '100px'
+-    });
++  const lazyImages = document.querySelectorAll("img[data-src]");
++
++  if ("IntersectionObserver" in window && lazyImages.length > 0) {
++    const imageObserver = new IntersectionObserver(
++      (entries) => {
++        entries.forEach((entry) => {
++          if (entry.isIntersecting) {
++            const img = entry.target;
++            img.src = img.dataset.src;
++            img.removeAttribute("data-src");
++            imageObserver.unobserve(img);
++          }
++        });
++      },
++      {
++        rootMargin: "100px",
++      }
++    );
+ 
+     lazyImages.forEach((img) => imageObserver.observe(img));
+   }
+ 
+   // Animate stats on scroll
+-  const statElements = document.querySelectorAll('.hero-stat strong, .bc-stat strong');
+-  
++  const statElements = document.querySelectorAll(".hero-stat strong, .bc-stat strong");
++
+   if (statElements.length > 0) {
+-    const statObserver = new IntersectionObserver((entries) => {
+-      entries.forEach((entry) => {
+-        if (entry.isIntersecting) {
+-          entry.target.classList.add('animate');
+-          animateValue(entry.target);
+-          statObserver.unobserve(entry.target);
+-        }
+-      });
+-    }, {
+-      threshold: 0.5
+-    });
++    const statObserver = new IntersectionObserver(
++      (entries) => {
++        entries.forEach((entry) => {
++          if (entry.isIntersecting) {
++            entry.target.classList.add("animate");
++            animateValue(entry.target);
++            statObserver.unobserve(entry.target);
++          }
++        });
++      },
++      {
++        threshold: 0.5,
++      }
++    );
+ 
+     statElements.forEach((stat) => statObserver.observe(stat));
+   }
+@@ -337,22 +373,22 @@ function initIntersectionObservers() {
+ function animateValue(element) {
+   const text = element.textContent;
+   const hasNumber = /\d+/.test(text);
+-  
++
+   if (!hasNumber) return;
+-  
++
+   const match = text.match(/(\d+)/);
+   if (!match) return;
+-  
++
+   const targetValue = parseInt(match[1], 10);
+   const prefix = text.substring(0, text.indexOf(match[1]));
+   const suffix = text.substring(text.indexOf(match[1]) + match[1].length);
+-  
++
+   let currentValue = 0;
+   const duration = 1000;
+   const steps = 20;
+   const increment = targetValue / steps;
+   const stepDuration = duration / steps;
+-  
++
+   const timer = setInterval(() => {
+     currentValue += increment;
+     if (currentValue >= targetValue) {
+@@ -379,11 +415,11 @@ function debounce(func, wait) {
+ // Throttle function for scroll events
+ function throttle(func, limit) {
+   let inThrottle;
+-  return function(...args) {
++  return function (...args) {
+     if (!inThrottle) {
+       func.apply(this, args);
+       inThrottle = true;
+-      setTimeout(() => inThrottle = false, limit);
++      setTimeout(() => (inThrottle = false), limit);
+     }
+   };
+ }
+@@ -404,53 +440,71 @@ function isInViewport(element) {
+ // ============================================================
+ 
+ // Global filter function
+-window.filterProjet = function(btn, type) {
+-  document.querySelectorAll('.pf-btn').forEach((b) => b.classList.remove('active'));
+-  btn.classList.add('active');
+-  
+-  document.querySelectorAll('.bento-card, .bc').forEach((card) => {
+-    const match = type === 'all' || card.dataset.type === type;
++window.filterProjet = function (btn, type) {
++  document.querySelectorAll(".pf-btn").forEach((b) => b.classList.remove("active"));
++  btn.classList.add("active");
++
++  document.querySelectorAll(".bento-card, .bc").forEach((card) => {
++    const match = type === "all" || card.dataset.type === type;
+     if (match) {
+-      card.style.opacity = '1';
+-      card.style.transform = '';
+-      card.style.display = '';
++      card.style.opacity = "1";
++      card.style.transform = "";
++      card.style.display = "";
+     } else {
+-      card.style.opacity = '0.15';
+-      card.style.transform = 'scale(0.97)';
+-      card.style.display = 'none';
++      card.style.opacity = "0.15";
++      card.style.transform = "scale(0.97)";
++      card.style.display = "none";
+     }
+-    card.style.transition = 'opacity 0.3s, transform 0.3s';
++    card.style.transition = "opacity 0.3s, transform 0.3s";
+   });
+ };
+ 
+ // Alternative filter for projets/index.html
+-window.filterP = function(btn, type) {
+-  document.querySelectorAll('.pf-btn').forEach((b) => b.classList.remove('active'));
+-  btn.classList.add('active');
+-  
+-  document.querySelectorAll('.bc').forEach((card) => {
+-    const match = type === 'all' || card.dataset.type === type;
+-    card.style.opacity = match ? '1' : '0.15';
+-    card.style.transform = match ? '' : 'scale(0.97)';
+-    card.style.transition = 'opacity 0.3s, transform 0.3s';
++window.filterP = function (btn, type) {
++  document.querySelectorAll(".pf-btn").forEach((b) => b.classList.remove("active"));
++  btn.classList.add("active");
++
++  document.querySelectorAll(".bc").forEach((card) => {
++    const match = type === "all" || card.dataset.type === type;
++    card.style.opacity = match ? "1" : "0.15";
++    card.style.transform = match ? "" : "scale(0.97)";
++    card.style.transition = "opacity 0.3s, transform 0.3s";
+   });
+ };
+ 
+ // ============================================================
+ // FAQ Toggle
+ // ============================================================
+-window.toggleFAQ = function(button) {
+-  const faqItem = button.closest('.faq-item');
+-  faqItem.classList.toggle('open');
++window.toggleFAQ = function (button) {
++  const faqItem = button.closest(".faq-item");
++  faqItem.classList.toggle("open");
+ };
+ 
+ // ============================================================
+ // Console Easter Egg
+ // ============================================================
+ console.log(
+-  '%c🚀 INDXONE %c— Consultant SI & Architecte Digital',
+-  'color: #C9A84C; font-size: 20px; font-weight: bold;',
+-  'color: #0F1923; font-size: 20px;' 
++  "%c🚀 INDXONE %c— Chef de projet SI & AMOA",
++  "color: #C9A84C; font-size: 20px; font-weight: bold;",
++  "color: #0F1923; font-size: 20px;"
+ );
+-console.log('%cBesoin d\'un projet IT ? Contactez-moi !', 'color: #2A7A4B; font-size: 14px;');
+-console.log('%c📧 contact@indxone.com | 📞 07 75 67 90 67', 'color: #1B3A6B; font-size: 12px;');
++console.log("%cBesoin d'un projet IT ? Contactez-moi !", "color: #2A7A4B; font-size: 14px;");
++console.log("%c📧 contact@indxone.com | 📞 07 75 67 90 67", "color: #1B3A6B; font-size: 12px;");
++
++// ============================================================
++// CTA mobile persistant (affiché hors hero, masqué près du contact/footer)
++// ============================================================
++function initStickyCta() {
++  var cta = document.querySelector("[data-sticky-cta]");
++  var hero = document.querySelector(".hero-actions .btn-primary");
++  if (!cta || !hero || !("IntersectionObserver" in window)) return;
++  var seen = new Map();
++  var targets = [hero].concat(Array.from(document.querySelectorAll("#contact, .footer")));
++  var io = new IntersectionObserver(function (entries) {
++    entries.forEach(function (e) {
++      seen.set(e.target, e.isIntersecting);
++    });
++    cta.classList.toggle("is-visible", !targets.some(function (el) { return seen.get(el); }));
++  });
++  targets.forEach(function (el) { io.observe(el); });
++}
+diff --git a/js/votre-idee.js b/js/votre-idee.js
+--- a/js/votre-idee.js
++++ b/js/votre-idee.js
+@@ -1,83 +1,55 @@
+ (() => {
+-  const form = document.querySelector('#idea-form');
++  const form = document.querySelector("#idea-form");
+   if (!form) return;
+ 
+-  const STORAGE_KEY = 'indxone:votre-idee:draft:v1';
+-  const steps = [...form.querySelectorAll('[data-step]')];
+-  const progressBar = document.querySelector('#idea-progress-bar');
+-  const progressLabel = document.querySelector('#idea-progress-label');
+-  const status = document.querySelector('#idea-form-status');
++  const STORAGE_KEY = "indxone:votre-idee:draft:v1";
++  const steps = [...form.querySelectorAll("[data-step]")];
++  const progressBar = document.querySelector("#idea-progress-bar");
++  const progressLabel = document.querySelector("#idea-progress-label");
++  const status = document.querySelector("#idea-form-status");
+   const projectTypeInput = form.querySelector('[data-serialized="project-type"]');
+   const projectTypeChoices = [...form.querySelectorAll('input[name="project-type-choice"]')];
+   const submitButton = form.querySelector('button[type="submit"]');
+   const projectTypeMap = {
+-    'mariage ou événement': 'mariage',
+-    'site internet': 'site',
+-    application: 'application',
+-    'activité à développer': 'activite',
+-    'idée encore floue': 'idee_floue',
++    "piloter un projet SI": "pilotage",
++    "structurer un besoin": "besoin",
++    "créer une solution numérique": "solution",
++    "automatiser un processus": "processus",
+   };
+   const queryTypeMap = {
+-    mariage: 'mariage ou événement',
+-    site: 'site internet',
+-    application: 'application',
+-    activite: 'activité à développer',
+-    organisation: 'application',
+-    floue: 'idée encore floue',
+-    idee_floue: 'idée encore floue',
+-    collectivite: 'site internet',
++    pilotage: "piloter un projet SI",
++    besoin: "structurer un besoin",
++    solution: "créer une solution numérique",
++    processus: "automatiser un processus",
++    collectivite: "créer une solution numérique",
+   };
+   const branch = {
+-    title: form.querySelector('[data-branch-title]'),
+-    hint: form.querySelector('[data-branch-hint]'),
+-    oneLabel: form.querySelector('[data-branch-one-label]'),
+-    twoLabel: form.querySelector('[data-branch-two-label]'),
++    title: form.querySelector("[data-branch-title]"),
++    oneLabel: form.querySelector("[data-branch-one-label]"),
+   };
+ 
+   const branchCopy = {
+-    'mariage ou événement': {
+-      title: 'Votre événement',
+-      hint: 'Quelques repères pour imaginer l’expérience à proposer aux invités.',
+-      one: 'Quelle date et quel lieu envisagez-vous ? *',
+-      two: 'Quelles informations ou services devront trouver les invités ? *',
+-    },
+-    'site internet': {
+-      title: 'Votre site',
+-      hint: 'Pensons d’abord à ce que vos visiteurs doivent comprendre et faire.',
+-      one: 'Quelle activité ou quel sujet le site présentera-t-il ? *',
+-      two: 'Quelles pages ou informations sont indispensables ? *',
+-    },
+-    application: {
+-      title: 'Votre application',
+-      hint: 'Décrivons le problème à résoudre avant de parler de technologie.',
+-      one: 'Quelle action ou quel problème souhaitez-vous simplifier ? *',
+-      two: 'Qui l’utilisera et sur quel support : mobile, web ou les deux ? *',
+-    },
+-    'activité à développer': {
+-      title: 'Votre activité',
+-      hint: 'Quelques éléments sur votre offre et votre priorité immédiate.',
+-      one: 'Que proposez-vous et à qui ? *',
+-      two: 'Quelle tâche ou quel point souhaitez-vous simplifier en premier ? *',
+-    },
+-    'idée encore floue': {
+-      title: 'Votre point de départ',
+-      hint: 'Partons de la situation réelle, sans chercher la solution tout de suite.',
+-      one: 'D’où vient cette idée ? *',
+-      two: 'Quelle situation vous gêne aujourd’hui ? *',
+-    },
++    "piloter un projet SI": { title: "Votre projet", one: "Où en est-il aujourd’hui ?" },
++    "structurer un besoin": { title: "Votre besoin", one: "Qu’est-ce qui pose problème aujourd’hui ?" },
++    "créer une solution numérique": { title: "Votre solution", one: "À qui sera-t-elle utile ?" },
++    "automatiser un processus": { title: "Votre tâche", one: "Quels outils utilisez-vous aujourd’hui ?" },
+   };
+ 
++  const reviewIndex = steps.length - 1;
++  const contactIndex = reviewIndex - 1;
+   let currentStep = 0;
++  let startedAt = new Date().toISOString();
++  let submissionId = createSubmissionId();
++  let submitting = false;
+ 
+   function saveDraft() {
+     const data = Object.fromEntries(new FormData(form).entries());
+-    data['project-type-choice'] = projectTypeChoices.find((choice) => choice.checked)?.value || '';
+-    try {
+-      const previous = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+-      data.started_at = previous?.started_at || new Date().toISOString();
+-    } catch {
+-      data.started_at = new Date().toISOString();
+-    }
++    data["project-type-choice"] = projectTypeChoices.find((choice) => choice.checked)?.value || "";
++    data.started_at = startedAt;
++    data.submission_id = submissionId;
++    // Never persist a trap value or a previous consent decision.
++    delete data.company_name;
++    delete data.consent;
+     try {
+       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+     } catch {}
+@@ -86,64 +58,75 @@
+   function restoreDraft() {
+     let data;
+     try {
+-      data = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
++      data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+     } catch {
+       data = null;
+     }
+-    if (!data) return;
++    if (!data || typeof data !== "object" || Array.isArray(data)) return;
++    if (
++      typeof data.started_at === "string" &&
++      Number.isFinite(Date.parse(data.started_at)) &&
++      Date.parse(data.started_at) <= Date.now()
++    )
++      startedAt = data.started_at;
++    if (
++      typeof data.submission_id === "string" &&
++      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(data.submission_id)
++    )
++      submissionId = data.submission_id;
+ 
+     projectTypeChoices.forEach((choice) => {
+-      choice.checked = choice.value === data['project-type-choice'];
++      choice.checked = choice.value === data["project-type-choice"];
+     });
+     [...form.elements].forEach((element) => {
+-      if (!element.name || element.name === 'form-name' || element.name === 'bot-field') return;
+-      if (element.type === 'checkbox') element.checked = data[element.name] === 'on';
+-      else if (element.type === 'radio') return;
++      if (
++        !element.name ||
++        element.name === "form-name" ||
++        element.name === "bot-field" ||
++        element.name === "company_name" ||
++        element.name === "consent"
++      )
++        return;
++      if (element.type === "checkbox") element.checked = data[element.name] === "on";
++      else if (element.type === "radio") return;
+       else if (data[element.name] !== undefined) element.value = data[element.name];
+     });
+     syncBranch();
+   }
+ 
+   function applyQueryType() {
+-    const type = new URLSearchParams(window.location.search).get('type');
++    const type = new URLSearchParams(window.location.search).get("type");
+     const choiceValue = queryTypeMap[type];
+     const choice = projectTypeChoices.find((candidate) => candidate.value === choiceValue);
+     if (!choice) return;
+     choice.checked = true;
+     syncBranch();
+-    if (type === 'collectivite') {
+-      form.elements.goal.value = 'Un site officiel clair pour notre collectivité.';
+-      form.elements.audience.value = 'Habitants, élus et services municipaux';
++    if (type === "collectivite") {
++      form.elements.goal.value = "Un site officiel clair pour notre collectivité.";
++      form.elements.audience.value = "Habitants, élus et services municipaux";
+     }
+     saveDraft();
+   }
+ 
+-  function getStartedAt() {
+-    try {
+-      const draft = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+-      return draft?.started_at || new Date().toISOString();
+-    } catch {
+-      return new Date().toISOString();
+-    }
+-  }
+-
+   function createSubmissionId() {
+     if (window.crypto?.randomUUID) return window.crypto.randomUUID();
+-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (char) => {
+-      const random = Math.random() * 16 | 0;
+-      const value = char === 'x' ? random : (random & 0x3 | 0x8);
+-      return value.toString(16);
+-    });
++    const bytes = window.crypto.getRandomValues(new Uint8Array(16));
++    bytes[6] = (bytes[6] & 0x0f) | 0x40;
++    bytes[8] = (bytes[8] & 0x3f) | 0x80;
++    const hex = [...bytes].map((value) => value.toString(16).padStart(2, "0")).join("");
++    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+   }
+ 
+   function buildPayload() {
+-    const selected = projectTypeChoices.find((choice) => choice.checked)?.value || '';
++    const selected = projectTypeChoices.find((choice) => choice.checked)?.value || "";
+     const now = new Date().toISOString();
+     return {
+-      form_version: '1.0.0',
+-      submission_id: createSubmissionId(),
++      form_version: "1.0.0",
++      submission_id: submissionId,
+       project_type: projectTypeMap[selected],
+-      created_at: getStartedAt(),
++      created_at: now,
++      started_at: startedAt,
++      company_name: form.elements.company_name.value,
+       contact: {
+         nom: form.elements.name.value,
+         prenom: form.elements.firstname.value,
+@@ -162,26 +145,24 @@
+           support: form.elements.support.value,
+         },
+         conditional: {
+-          branch_one: form.elements['branch-one'].value,
+-          branch_two: form.elements['branch-two'].value,
++          branch_one: form.elements["branch-one"].value,
++          branch_two: form.elements["branch-two"].value,
+         },
+       },
+       meta: {
+         origin: window.location.href,
+         referrer: document.referrer,
+-        language: document.documentElement.lang || 'fr',
++        language: document.documentElement.lang || "fr",
+       },
+     };
+   }
+ 
+   function syncBranch() {
+-    const selected = projectTypeChoices.find((choice) => choice.checked)?.value || '';
++    const selected = projectTypeChoices.find((choice) => choice.checked)?.value || "";
+     projectTypeInput.value = selected;
+-    const copy = branchCopy[selected] || branchCopy['idée encore floue'];
++    const copy = branchCopy[selected] || branchCopy["structurer un besoin"];
+     branch.title.textContent = copy.title;
+-    branch.hint.textContent = copy.hint;
+     branch.oneLabel.textContent = copy.one;
+-    branch.twoLabel.textContent = copy.two;
+   }
+ 
+   function showError(message, focusElement) {
+@@ -190,119 +171,148 @@
+   }
+ 
+   function clearError() {
+-    status.textContent = '';
+-    form.querySelectorAll('[data-error]').forEach((element) => { element.textContent = ''; });
++    status.textContent = "";
++    form.querySelectorAll("[data-error]").forEach((element) => {
++      element.textContent = "";
++    });
+   }
+ 
+   function validateStep(stepIndex) {
+     const step = steps[stepIndex];
+     if (stepIndex === 0 && !projectTypeChoices.some((choice) => choice.checked)) {
+-      showError('Choisissez un type de projet pour continuer.');
++      showError("Choisissez un type de projet pour continuer.");
+       return false;
+     }
+-    const fields = [...step.querySelectorAll('input, textarea, select')].filter((field) => !field.disabled && field.type !== 'hidden');
++    const fields = [...step.querySelectorAll("input, textarea, select")].filter(
++      (field) => !field.disabled && field.type !== "hidden"
++    );
+     const invalid = fields.find((field) => !field.checkValidity());
+     if (invalid) {
+       invalid.reportValidity();
+-      showError('Vérifiez la réponse indiquée avant de continuer.', invalid);
++      showError("Vérifiez la réponse indiquée avant de continuer.", invalid);
+       return false;
+     }
+     return true;
+   }
+ 
+   function renderSummary() {
+-    const summary = document.querySelector('#idea-summary');
++    const summary = document.querySelector("#idea-summary");
++    const checked = projectTypeChoices.find((choice) => choice.checked);
+     const labels = [
+-      ['Type de projet', projectTypeInput.value],
+-      ['Votre objectif', form.elements.goal.value],
+-      ['Pour qui', form.elements.audience.value],
+-      ['Précisions', form.elements['branch-one'].value + '\n' + form.elements['branch-two'].value],
+-      ['Votre vision', form.elements.style.value],
+-      ['Budget', form.elements.budget.value],
+-      ['Démarrage', form.elements.start.value],
+-      ['Accompagnement', form.elements.support.value],
+-      ['Contact', [form.elements.firstname.value, form.elements.name.value, form.elements.email.value].filter(Boolean).join(' · ')],
+-    ];
++      ["Votre besoin", checked?.closest("label")?.querySelector("strong")?.textContent || ""],
++      ["Votre projet", form.elements.goal.value],
++      ["Contexte", form.elements["branch-one"].value],
++      ["Échéance", form.elements.start.value],
++      ["Accompagnement", form.elements.support.selectedOptions[0]?.textContent],
++      [
++        "Contact",
++        [form.elements.firstname.value, form.elements.name.value, form.elements.email.value]
++          .filter(Boolean)
++          .join(" · "),
++      ],
++    ].filter(([label, value]) => value || ["Votre besoin", "Votre projet", "Contact"].includes(label));
+     summary.replaceChildren();
+     labels.forEach(([label, value]) => {
+-      const wrapper = document.createElement('div');
+-      const term = document.createElement('dt');
+-      const description = document.createElement('dd');
++      const wrapper = document.createElement("div");
++      const term = document.createElement("dt");
++      const description = document.createElement("dd");
+       term.textContent = label;
+-      description.textContent = value || 'Non renseigné';
++      description.textContent = value || "Non renseigné";
+       wrapper.append(term, description);
+       summary.append(wrapper);
+     });
+   }
+ 
+   function updateProgress() {
+-    const visibleIndex = Math.min(currentStep, 5);
+-    progressBar.style.width = (Math.max(1, visibleIndex + 1) / 6 * 100) + '%';
+-    progressLabel.textContent = currentStep === 6 ? 'Récapitulatif' : 'Étape ' + (visibleIndex + 1) + ' sur 6';
++    const total = contactIndex + 1;
++    const visibleIndex = Math.min(currentStep, contactIndex);
++    progressBar.style.width = (Math.max(1, visibleIndex + 1) / total) * 100 + "%";
++    progressLabel.textContent =
++      currentStep === reviewIndex ? "Récapitulatif" : "Étape " + (visibleIndex + 1) + " sur " + total;
+   }
+ 
+   function showStep(nextStep) {
+     currentStep = nextStep;
+-    steps.forEach((step) => { step.hidden = Number(step.dataset.step) !== currentStep; });
+-    const review = form.querySelector('[data-step="6"]');
+-    if (review) review.hidden = currentStep !== 6;
++    steps.forEach((step) => {
++      step.hidden = Number(step.dataset.step) !== currentStep;
++    });
++    const review = steps[reviewIndex];
++    if (review) review.hidden = currentStep !== reviewIndex;
+     updateProgress();
+     clearError();
+-    window.scrollTo({ top: 0, behavior: 'smooth' });
+-    const heading = (currentStep === 6 ? review : steps[currentStep]).querySelector('legend, h2');
++    window.scrollTo({ top: 0, behavior: "smooth" });
++    const heading = (currentStep === reviewIndex ? review : steps[currentStep]).querySelector("legend, h2");
+     heading?.focus?.({ preventScroll: true });
+   }
+ 
+-  projectTypeChoices.forEach((choice) => choice.addEventListener('change', () => { syncBranch(); saveDraft(); }));
+-  form.addEventListener('input', saveDraft);
+-  form.addEventListener('change', saveDraft);
++  projectTypeChoices.forEach((choice) =>
++    choice.addEventListener("change", () => {
++      syncBranch();
++      saveDraft();
++    })
++  );
++  form.addEventListener("input", saveDraft);
++  form.addEventListener("change", saveDraft);
+ 
+-  form.querySelectorAll('.idea-next').forEach((button) => {
+-    button.addEventListener('click', () => {
++  form.querySelectorAll(".idea-next").forEach((button) => {
++    button.addEventListener("click", () => {
+       if (!validateStep(currentStep)) return;
+       syncBranch();
+-      if (currentStep === 5) renderSummary();
+-      showStep(Math.min(6, currentStep + 1));
++      if (currentStep === contactIndex) renderSummary();
++      showStep(Math.min(reviewIndex, currentStep + 1));
+     });
+   });
+ 
+-  form.querySelectorAll('.idea-back').forEach((button) => {
+-    button.addEventListener('click', () => showStep(Math.max(0, currentStep - 1)));
++  form.querySelectorAll(".idea-back").forEach((button) => {
++    button.addEventListener("click", () => showStep(Math.max(0, currentStep - 1)));
+   });
+ 
+-  form.addEventListener('submit', async (event) => {
+-    if (currentStep !== 6) {
++  form.addEventListener("submit", async (event) => {
++    if (currentStep !== reviewIndex) {
+       event.preventDefault();
+       return;
+     }
+-    if (!validateStep(5)) {
++    if (!validateStep(contactIndex)) {
+       event.preventDefault();
+-      showStep(5);
++      showStep(contactIndex);
+       return;
+     }
+     event.preventDefault();
++    if (submitting) return;
++    submitting = true;
++    saveDraft();
+     clearError();
+     submitButton.disabled = true;
+-    submitButton.textContent = 'Envoi en cours…';
+-    status.textContent = 'Votre demande est en cours d’envoi…';
++    submitButton.textContent = "Envoi en cours…";
++    status.textContent = "Votre demande est en cours d’envoi…";
+     try {
+-      const response = await fetch('/api/submit-idee', {
+-        method: 'POST',
+-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
++      const response = await fetch("/api/submit-idee", {
++        method: "POST",
++        headers: { "Content-Type": "application/json", Accept: "application/json" },
+         body: JSON.stringify(buildPayload()),
+       });
+       const result = await response.json().catch(() => ({}));
+-      if (!response.ok || result.fallback || !result.ok) throw new Error('submission_failed');
+-      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+-      window.location.assign('/merci/');
+-    } catch {
++      if (result.simulated) {
++        showError(result.message || "Mode Preview : demande validée, aucun envoi effectué.");
++        return;
++      }
++      if (!response.ok || result.fallback || !result.ok)
++        throw new Error(result.error || "La demande n’a pas pu être envoyée. Vérifiez votre connexion puis réessayez.");
++      try {
++        localStorage.removeItem(STORAGE_KEY);
++      } catch {}
++      window.location.assign("/merci/");
++    } catch (error) {
++      showError(error.message || "Connexion interrompue. Réessayez sans modifier votre demande.");
++    } finally {
++      submitting = false;
+       submitButton.disabled = false;
+-      submitButton.textContent = 'Envoyer ma demande';
+-      showError('La demande n’a pas pu être envoyée. Vérifiez votre connexion puis réessayez.');
++      submitButton.textContent = "Envoyer ma demande";
+     }
+   });
+ 
+   restoreDraft();
++  saveDraft();
+   applyQueryType();
+   syncBranch();
+   showStep(0);
+diff --git a/votre-idee/index.html b/votre-idee/index.html
+--- a/votre-idee/index.html
++++ b/votre-idee/index.html
+@@ -3,9 +3,10 @@
+   <head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+-    <title>Racontez votre idée — INDXONE</title>
+-    <meta name="description" content="Parlez-nous de votre mariage, activité, site, application ou idée. Quelques questions pour clarifier votre projet, sans engagement.">
+-    <link rel="canonical" href="https://indxone.com/votre-idee">
++    <title>Échangeons sur votre projet — INDXONE</title>
++    <meta name="description" content="Cadrage, pilotage et transformation des projets SI. Quelques questions pour clarifier votre besoin, sans engagement.">
++    <link rel="canonical" href="https://indxone.com/votre-idee/">
++    <meta property="og:url" content="https://indxone.com/votre-idee/">
+     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+@@ -20,82 +21,65 @@
+       <section class="idea-shell" aria-labelledby="idea-title">
+         <div class="idea-intro">
+           <p class="section-label">Parlons de votre projet</p>
+-          <h1 id="idea-title">Racontez votre idée.</h1>
+-          <p class="idea-lead">Quelques questions pour comprendre ce que vous imaginez et vous proposer une direction utile. Il n'y a aucun engagement.</p>
++          <h1 id="idea-title">Échangeons sur votre projet.</h1>
++          <p class="idea-lead">Quelques questions pour cadrer votre besoin et vous proposer une direction utile. Il n'y a aucun engagement.</p>
+         </div>
+ 
+         <form id="idea-form" class="idea-form" name="soumission-votre-idee" method="POST" action="/merci" data-netlify="true" data-custom-submit="true" netlify-honeypot="bot-field" novalidate>
+           <input type="hidden" name="form-name" value="soumission-votre-idee">
+           <input type="hidden" name="bot-field" tabindex="-1">
+           <input type="hidden" name="form-version" value="1.0.0">
++          <input type="hidden" name="submission-id">
++          <input type="hidden" name="created-at">
++          <input type="hidden" name="consent-at">
++          <input type="hidden" name="origin">
++          <input type="hidden" name="referrer">
++          <input type="hidden" name="language">
+           <input type="hidden" name="project-type" data-serialized="project-type">
+           <input type="text" name="company_name" tabindex="-1" autocomplete="off" aria-hidden="true" class="idea-honeypot">
+ 
+           <div class="idea-progress">
+             <div class="idea-progress-track"><span id="idea-progress-bar"></span></div>
+-            <p id="idea-progress-label" class="idea-progress-label" aria-live="polite">Étape 1 sur 6</p>
++            <p id="idea-progress-label" class="idea-progress-label" aria-live="polite">Étape 1 sur 3</p>
+           </div>
+ 
+           <fieldset class="idea-step" data-step="0">
+-            <legend>Que souhaitez-vous créer ?</legend>
+-            <p class="step-hint">Choisissez le point de départ qui vous ressemble le plus.</p>
++            <legend tabindex="-1">Quel est votre besoin ?</legend>
++            <p class="step-hint">Choisissez le point de départ qui correspond le mieux à votre situation.</p>
+             <div class="idea-choice-grid">
+-              <label class="idea-choice"><input type="radio" name="project-type-choice" value="mariage ou événement" required><span><strong>Un mariage ou événement</strong><small>Un site pour informer, partager et faire vivre un moment.</small></span></label>
+-              <label class="idea-choice"><input type="radio" name="project-type-choice" value="site internet"><span><strong>Un site internet</strong><small>Présenter une activité, une association ou un projet.</small></span></label>
+-              <label class="idea-choice"><input type="radio" name="project-type-choice" value="application"><span><strong>Une application</strong><small>Simplifier une action pour vos clients, équipes ou membres.</small></span></label>
+-              <label class="idea-choice"><input type="radio" name="project-type-choice" value="activité à développer"><span><strong>Une activité à développer</strong><small>Clarifier votre offre et les premiers outils utiles.</small></span></label>
+-              <label class="idea-choice"><input type="radio" name="project-type-choice" value="idée encore floue"><span><strong>Une idée encore floue</strong><small>Mettre des mots sur un besoin avant de choisir la solution.</small></span></label>
+-            </div>
++<label class="idea-choice"><input type="radio" name="project-type-choice" value="piloter un projet SI" required><span><strong>J’ai un projet</strong><small>Un projet à cadrer ou à faire avancer.</small></span></label>
++<label class="idea-choice"><input type="radio" name="project-type-choice" value="structurer un besoin"><span><strong>J’ai besoin d’y voir clair</strong><small>Un besoin à clarifier avant de choisir une solution.</small></span></label>
++<label class="idea-choice"><input type="radio" name="project-type-choice" value="créer une solution numérique"><span><strong>Je veux créer une solution</strong><small>Un site, une application ou un outil à concevoir.</small></span></label>
++<label class="idea-choice"><input type="radio" name="project-type-choice" value="automatiser un processus"><span><strong>Je veux automatiser une tâche</strong><small>Des tâches ou des outils à connecter.</small></span></label>
++</div>
+             <p class="idea-error" data-error="project-type" role="alert"></p>
+             <button type="button" class="btn-primary idea-next">Continuer</button>
+           </fieldset>
+ 
+           <fieldset class="idea-step" data-step="1" hidden>
+-            <legend>Commençons simplement.</legend>
+-            <p class="step-hint">Les grandes lignes suffisent à ce stade.</p>
+-            <div class="form-group"><label for="idea-goal">Que souhaitez-vous créer ou améliorer ? *</label><textarea id="idea-goal" name="goal" rows="4" required placeholder="Ex. Un espace simple pour présenter mon activité et recevoir des demandes."></textarea></div>
+-            <div class="form-group"><label for="idea-audience">À qui cela servira-t-il ? *</label><input id="idea-audience" type="text" name="audience" required placeholder="Ex. Mes clients, des invités, une équipe…"></div>
+-            <div class="idea-nav"><button type="button" class="btn-outline idea-back">Retour</button><button type="button" class="btn-primary idea-next">Continuer</button></div>
+-          </fieldset>
+-
+-          <fieldset class="idea-step" data-step="2" hidden>
+-            <legend data-branch-title>Quelques précisions.</legend>
+-            <p class="step-hint" data-branch-hint>Ces réponses nous aideront à comprendre votre contexte.</p>
+-            <div class="form-group"><label for="branch-one" data-branch-one-label>Quelle est la priorité aujourd'hui ? *</label><textarea id="branch-one" name="branch-one" rows="3" required></textarea></div>
+-            <div class="form-group"><label for="branch-two" data-branch-two-label>À quoi reconnaîtra-t-on que le projet est réussi ? *</label><textarea id="branch-two" name="branch-two" rows="3" required></textarea></div>
+-            <div class="idea-nav"><button type="button" class="btn-outline idea-back">Retour</button><button type="button" class="btn-primary idea-next">Continuer</button></div>
+-          </fieldset>
+-
+-          <fieldset class="idea-step" data-step="3" hidden>
+-            <legend>Votre vision.</legend>
+-            <p class="step-hint">Il n'y a pas de mauvaise réponse.</p>
+-            <div class="form-group"><label for="idea-style">Quelle ambiance imaginez-vous ? *</label><input id="idea-style" type="text" name="style" required placeholder="Ex. Sobre, chaleureuse, très simple à utiliser…"></div>
+-            <div class="form-group"><label for="idea-examples">Avez-vous des exemples que vous aimez ?</label><textarea id="idea-examples" name="examples" rows="3" placeholder="Un lien ou quelques mots suffisent."></textarea></div>
+-            <div class="form-group"><label for="idea-start">Quand souhaitez-vous commencer ou lancer le projet ? *</label><select id="idea-start" name="start" required><option value="">Sélectionnez une option</option><option>J'explore encore</option><option>Dans le mois</option><option>Dans les 3 mois</option><option>Ce trimestre</option><option>À une date précise</option></select></div>
+-            <div class="idea-nav"><button type="button" class="btn-outline idea-back">Retour</button><button type="button" class="btn-primary idea-next">Continuer</button></div>
+-          </fieldset>
+-
+-          <fieldset class="idea-step" data-step="4" hidden>
+-            <legend>Comment avancer ensemble ?</legend>
+-            <p class="step-hint">Une indication suffit ; elle pourra évoluer.</p>
+-            <div class="form-group"><label for="idea-budget">Quelle enveloppe envisagez-vous ?</label><select id="idea-budget" name="budget"><option value="">Choisissez une option</option><option>Moins de 1 500 €</option><option>1 500–5 000 €</option><option>5 000–15 000 €</option><option>Budget à définir ensemble</option></select></div>
+-            <div class="form-group"><label for="idea-support">Jusqu'où souhaitez-vous être accompagné(e) ? *</label><select id="idea-support" name="support" required><option value="">Sélectionnez une option</option><option>Clarifier l'idée et démarrer</option><option>Construire une première version</option><option>Jusqu'à la mise en ligne</option><option>Je ne sais pas encore</option></select></div>
+-            <div class="idea-nav"><button type="button" class="btn-outline idea-back">Retour</button><button type="button" class="btn-primary idea-next">Continuer</button></div>
+-          </fieldset>
++<legend tabindex="-1" data-branch-title>Votre projet.</legend>
++<p class="step-hint">Quelques mots suffisent, nous préciserons ensemble.</p>
++<div class="form-group"><label for="idea-goal">Que souhaitez-vous faire ou améliorer ? *</label><textarea maxlength="2000" id="idea-goal" name="goal" rows="4" required placeholder="Ex. Mettre en place un nouvel outil pour mon équipe."></textarea></div>
++<div class="form-group"><label for="branch-one" data-branch-one-label>Un élément de contexte utile ?</label><textarea maxlength="2000" id="branch-one" name="branch-one" rows="3"></textarea></div>
++<input type="hidden" name="branch-two"><input type="hidden" name="audience"><input type="hidden" name="style"><input type="hidden" name="examples"><input type="hidden" name="budget">
++<div class="form-group"><label for="idea-start">Pour quand ?</label><select id="idea-start" name="start"><option value="">Pas de date précise</option><option>J'explore encore</option><option>Dans le mois</option><option>Dans les 3 mois</option><option>Ce trimestre</option><option>À une date précise</option></select></div>
++<div class="form-group"><label for="idea-support">Quel accompagnement souhaitez-vous ?</label><select id="idea-support" name="support"><option value="">Je ne sais pas encore</option><option value="Cadrer le besoin">Clarifier et cadrer</option><option value="Piloter la mise en œuvre">Piloter la réalisation</option><option value="Jusqu'à la mise en production">Jusqu'à la mise en service</option></select></div>
++<div class="idea-nav"><button type="button" class="btn-outline idea-back">Retour</button><button type="button" class="btn-primary idea-next">Continuer</button></div>
++</fieldset>
+ 
+-          <fieldset class="idea-step" data-step="5" hidden>
+-            <legend>Comment vous recontacter ?</legend>
++<fieldset class="idea-step" data-step="2" hidden>
++            <legend tabindex="-1">Comment vous recontacter ?</legend>
+             <p class="step-hint">Nous utiliserons ces informations uniquement pour répondre à votre demande.</p>
+-            <div class="form-row"><div class="form-group"><label for="idea-name">Nom *</label><input id="idea-name" type="text" name="name" required autocomplete="family-name"></div><div class="form-group"><label for="idea-firstname">Prénom</label><input id="idea-firstname" type="text" name="firstname" autocomplete="given-name"></div></div>
+-            <div class="form-group"><label for="idea-email">Email *</label><input id="idea-email" type="email" name="email" required autocomplete="email" placeholder="vous@exemple.fr"></div>
+-            <div class="form-group"><label for="idea-phone">Téléphone (facultatif)</label><input id="idea-phone" type="tel" name="phone" autocomplete="tel"></div>
++            <div class="form-row"><div class="form-group"><label for="idea-name">Nom *</label><input id="idea-name" type="text" name="name" maxlength="200" required autocomplete="family-name"></div><div class="form-group"><label for="idea-firstname">Prénom</label><input id="idea-firstname" type="text" name="firstname" maxlength="200" autocomplete="given-name"></div></div>
++            <div class="form-group"><label for="idea-email">Email *</label><input id="idea-email" type="email" name="email" maxlength="200" required autocomplete="email" placeholder="vous@exemple.fr"></div>
++            <div class="form-group"><label for="idea-phone">Téléphone (facultatif)</label><input id="idea-phone" type="tel" name="phone" maxlength="50" autocomplete="tel"></div>
+             <div class="form-check"><input id="idea-consent" type="checkbox" name="consent" required><label for="idea-consent">J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la <a href="/politique-confidentialite">politique de confidentialité</a>. *</label></div>
+             <p class="idea-error" data-error="contact" role="alert"></p>
+             <div class="idea-nav"><button type="button" class="btn-outline idea-back">Retour</button><button type="button" class="btn-primary idea-next">Voir le récapitulatif</button></div>
+           </fieldset>
+ 
+-          <section class="idea-review" data-step="6" hidden aria-labelledby="review-title">
+-            <h2 id="review-title">Votre récapitulatif</h2>
++          <section class="idea-review" data-step="3" hidden aria-labelledby="review-title">
++            <h2 id="review-title" tabindex="-1">Votre récapitulatif</h2>
+             <p class="step-hint">Relisez tranquillement avant l'envoi.</p>
+             <dl id="idea-summary" class="idea-summary"></dl>
+             <p class="idea-review-note">Vous pourrez préciser les détails lors du premier échange.</p>

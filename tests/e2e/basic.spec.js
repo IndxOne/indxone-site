@@ -63,13 +63,13 @@ test.describe("INDXONE site — homepage", () => {
     expect(formWidth).toBeLessThanOrEqual(390);
   });
 
-  test("homepage keeps the compact eight-block mobile journey", async ({ page }) => {
+  test("homepage mobile journey: hero visual, two universes, references", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
-    await expect(page.locator("section:visible")).toHaveCount(8);
-    await expect(page.locator("#expertise")).toBeHidden();
-    await expect(page.locator("#cas-usage")).toBeHidden();
-    await expect(page.locator(".corporate-proof")).toBeHidden();
+    await expect(page.locator(".h2b-hero h1")).toHaveText("Des projets maîtrisés. Des solutions utiles.");
+    await expect(page.locator(".h2b-visual img")).toBeVisible();
+    await expect(page.locator("#conseil")).toBeVisible();
+    await expect(page.locator("#studio")).toBeVisible();
     await expect(page.locator("#terrain")).toBeVisible();
     await expect(page.locator("#lab")).toBeVisible();
   });

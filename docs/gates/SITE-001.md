@@ -1,5 +1,7 @@
 # SITE-001 — corrections avant refonte
 
+> Note SITE-01-GOV (2026-12-07) : procédure GitLab historique, non applicable aux nouvelles livraisons. GitHub `main` est la source retenue ; utiliser les Deploy Previews des PR GitHub. Les instructions ci-dessous sont conservées comme historique, ne pas les exécuter.
+
 Branche : `ux/premium-site-preview`. Base : `bd34627206a784e7b6de79e2727fb74a2389efbc`.
 
 ## Livré
