@@ -1,18 +1,17 @@
-# SITE-02B : visuel principal et provenance
+# SITE-02B-UX : visuels et provenance
 
-## Décisions appliquées
-- D7 : prix Cadrage SI / Diagnostic SI et Collectivités retirés de l'accueil. Tarifs de référence et page Collectivités inchangés.
-- Aucun TJM, aucune disponibilité sur l'accueil (test `site-02b-home.spec.js`).
-- CTA : encre sur terracotta clair `#EE7B55` (6,6:1). Le blanc sur terracotta est proscrit (3,8 à 4,1:1).
-- Polices : SITE-02A, auto-hébergées. Aucun appel Google Fonts (testé).
+## Captures réelles (à valider)
+- **INDXONE Hub, suivi des missions** (hero) : `img/home/hub-missions-1120.webp` (≈32 Ko), version mobile portrait `hub-missions-mobile-390.webp` (≈16 Ko). Page « Vos missions » de hub.indxone.com/hub-app, projet d'exemple fourni par l'application (« Studio Nacre », « Projet d'exemple · non éditable »). Aucune donnée réelle saisie, aucun compte, navigateur isolé.
+- **INDXONE Hub, pilotage financier** (portfolio) : `hub-finances-800.webp` (≈24 Ko), même projet d'exemple.
+- **Démonstration communale** (portfolio) : `mairie-800.webp` (≈24 Ko), capture de https://mairies.indxone.com/mons-en-laonnois, bandeau « Site officiel » rogné pour ne pas présenter la démonstration comme officielle. Contient le blason et une photographie de la mairie : droit d'usage à confirmer.
+- Alternatives non intégrées : `docs/site-02/captures-candidates/`. Scripts : `docs/site-02/captures/`.
+- L'ancienne illustration Hub est supprimée.
 
-## Visuel principal : INDXONE Hub
-- `img/home/hub-hero-1120.webp` (≈15 Ko), `hub-hero-640.webp` (≈7 Ko, mobile via `<picture>`).
-- **Illustration à données fictives**, légendée « aperçu illustratif · données fictives ». Ce n'est PAS une capture réelle.
-- Source reproductible : `docs/site-02/hub-visual/` (HTML + script de rendu).
-- À valider par le propriétaire avant intégration définitive. Capture réelle (données fictives uniquement) possible ensuite ; remplacement sans changement de structure.
+## Réalisation issue de l'expérience salariée
+Badge « Expérience salariée » ; « Réalisée comme référent IT salarié en PME industrielle, hors IndxOne ». Aucune capture ni donnée de l'employeur : composition typographique (Outils, Processus, Usages).
 
-## Provenance à confirmer par le propriétaire
-- « 30+ projets menés », « 5 ans de pilotage » : déclaratifs, mention « non audités par un tiers » sur l'accueil. Confirmer ou retirer.
-- Références : badges Démonstration / Mission / Produit actif. La démonstration communale est « présentée à la mairie pour validation » (non officielle).
-- Studio : « Particuliers » = « Un projet personnel à concrétiser ». Libellé à confirmer.
+## Chiffres
+« 30+ projets » et « 5 ans » retirés de l'accueil, ainsi que « non audités par un tiers ». Ils figurent encore dans le bandeau de `/projets/`, hors périmètre de ce lot (grille testée par SITE-02A) : retrait à décider.
+
+## Décisions maintenues
+D7 : aucun prix sur l'accueil ; tarifs Collectivités sur leur page ; aucun TJM ni disponibilité.

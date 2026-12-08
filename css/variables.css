@@ -64,13 +64,30 @@
   /* Texte secondaire sur fond sombre (≥4.5:1 sur --ink) */
   --text-on-dark: #B7C2CA;
   --text-on-dark-strong: #F7F1E8;
+
+  /* SITE-02B-UX : jetons de la direction claire (réutilisables 02C à 02G) */
+  --surface-paper: #FBF8F3;
+  --surface-ivory: #F3EBDF;
+  --surface-card: #FFFFFF;
+  --line-soft: rgb(12 22 32 / 10%);
+  --radius-card: 24px;
+  --radius-inner: 14px;
+  --section-y: clamp(4rem, 8vw, 7rem);
+  --section-x: clamp(1.25rem, 5vw, 3.5rem);
+  --wrap-max: 1080px;
+  --btn-h: 44px;
+  --shadow-card: 0 10px 30px rgb(12 22 32 / 7%);
+  --shadow-float: 0 6px 24px rgb(12 22 32 / 8%);
+  --shadow-device: 0 30px 80px rgb(12 22 32 / 28%);
+  --hero-wash: radial-gradient(60% 55% at 50% 0%, #FBE6DA 0, rgb(251 230 218 / 0%) 70%);
+
   /* CTA terracotta : encre dessus (6,6:1). Jamais de texte blanc sur terracotta (3,8 à 4,1:1) */
   --cta-bright: #EE7B55;
   --cta-bright-hover: #F59271;
   /* Fond badge vert (blanc dessus ≥4.5:1) */
   --badge-green-bg: #3F7259;
   /* Effet glass maîtrisé : fallback opaque, flou uniquement si supporté */
-  --glass-bg: rgba(247, 241, 232, 0.94);
+  --glass-bg: rgba(255, 255, 255, 0.78);
   --glass-blur: 14px;
   --glass-border: rgba(23, 34, 43, 0.08);
   /* Focus visible, mouvement, élévation */

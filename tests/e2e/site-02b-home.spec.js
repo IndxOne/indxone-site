@@ -68,6 +68,54 @@ test.describe("SITE-02B home", () => {
     });
   }
 
+  test("light direction: surfaces from tokens, hero light, floating glass nav", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    const bg = (sel) => page.locator(sel).first().evaluate((n) => getComputedStyle(n).backgroundColor);
+    for (const sel of ["#main-content", "#univers", "#votre-projet", "#a-propos"]) {
+      expect(await bg(sel), sel).toBe("rgb(251, 248, 243)");
+    }
+    for (const sel of ["#terrain", "#accompagnement", "#contact"]) {
+      expect(await bg(sel), sel).toBe("rgb(243, 235, 223)");
+    }
+    const nav = await page.locator(".nav").evaluate((n) => { const c = getComputedStyle(n); const r = n.getBoundingClientRect(); return { radius: parseFloat(c.borderTopLeftRadius), left: r.left, shadow: c.boxShadow }; });
+    expect(nav.radius).toBeGreaterThan(20);
+    expect(nav.left).toBeGreaterThan(8);
+    expect(nav.shadow).not.toBe("none");
+  });
+
+  test("no unjustified figures; salaried experience qualified; real Hub capture", async ({ page }) => {
+    await page.goto("/");
+    const text = await page.locator("body").innerText();
+    for (const t of ["30+", "5 ans", "non audités"]) expect(text, t).not.toContain(t);
+    await expect(page.locator(".terrain-list .h2b-badge")).toHaveText(["Produit actif", "Démonstration", "Expérience salariée"]);
+    await expect(page.locator(".terrain-list")).toContainText("hors IndxOne");
+    await expect(page.locator(".h2b-visual img")).toHaveAttribute("alt", /données fictives/);
+    await expect(page.locator(".h2b-visual figcaption")).toContainText("données fictives");
+  });
+
+  test("Conseil and Studio cards share radius, border and surface", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    const st = (sel) => page.locator(sel).evaluate((n) => { const c = getComputedStyle(n); return [c.borderTopLeftRadius, c.backgroundColor, c.paddingTop]; });
+    expect(await st("#conseil")).toEqual(await st("#studio"));
+    const [a, b] = await Promise.all(["#conseil", "#studio"].map((s) => page.locator(s).evaluate((n) => n.getBoundingClientRect().height)));
+    expect(Math.abs(a - b)).toBeLessThan(2);
+  });
+
+  test("nav and CTA text contrast >= 4.5 on light glass", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    for (const sel of [".nav-cta", ".h2b-btn-primary", ".h2b-btn-ghost", ".h2b-link", ".h2b-label"]) {
+      const [fg, bg] = await page.locator(sel).first().evaluate((n) => {
+        let el = n, bgc = "rgba(0, 0, 0, 0)";
+        while (el && /rgba\(0, 0, 0, 0\)|transparent/.test(bgc)) { bgc = getComputedStyle(el).backgroundColor; el = el.parentElement; }
+        return [getComputedStyle(n).color, bgc];
+      });
+      expect(ratio(parse(fg), parse(bg)), sel).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   test("mobile menu: focus moves in, Escape closes", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
