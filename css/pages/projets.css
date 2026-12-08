@@ -3,7 +3,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--text-accent);
   margin-bottom: 0.8rem;
 }
 
@@ -92,7 +92,7 @@
 }
 
 .project-kicker {
-  color: var(--gold) !important;
+  color: var(--text-accent) !important;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -518,4 +518,38 @@
     width: 100%;
     grid-auto-columns: minmax(88px, 1fr);
   }
+}
+
+/* Fond sombre : accent clair (AA) */
+.project-card-featured .project-kicker {
+  color: var(--gold-light) !important;
+}
+
+/* SITE-02A recette : h3 lisible sur carte sombre */
+.project-card-featured h3 {
+  color: var(--white);
+}
+
+/* SITE-02A recette : action lisible au repos (le .btn-ghost global est conçu pour fond sombre) */
+.project-card .btn-ghost {
+  align-self: flex-start;
+  margin-top: var(--space-lg);
+  min-height: 44px;
+  padding: 0.7rem 1.25rem;
+  background: transparent;
+  color: var(--blue);
+  border: 1px solid var(--blue);
+}
+
+.project-card .btn-ghost:hover,
+.project-card .btn-ghost:focus-visible {
+  background: var(--blue);
+  color: var(--white);
+}
+
+/* SITE-02A recette : 2 repères = 2 colonnes (plus de 3e colonne vide) */
+.projets-hero .hero-stats-compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  width: min(100%, 440px) !important;
+  margin-inline: auto;
 }

@@ -1,15 +1,18 @@
 .nav {
   position: sticky;
-  top: 0;
+  top: var(--space-md);
   z-index: var(--z-sticky);
-  background: var(--nav-bg);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
-  padding: 0 var(--space-lg);
+  width: min(calc(100% - 2rem), var(--wrap-max));
+  margin: var(--space-md) auto 0;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-float);
+  padding: 0 var(--space-sm) 0 var(--space-lg);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 64px;
+  height: 60px;
 }
 
 .nav-logo {
@@ -26,42 +29,33 @@
 }
 
 .nav-logo span {
-  color: var(--gold);
+  color: var(--text-accent);
 }
 
 .nav-links {
   display: flex;
-  gap: var(--space-xl);
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
 .nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 0.8rem;
+  border-radius: var(--radius-full);
   color: var(--ink-light);
   text-decoration: none;
   font-size: 0.85rem;
   font-weight: 500;
-  transition: color var(--transition-base);
-  position: relative;
+  transition: color var(--transition-base), background var(--transition-base);
 }
 
 .nav-links a:hover {
   color: var(--ink);
-}
-
-.nav-links a::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--blue);
-  transform: scaleX(0);
-  transition: transform var(--transition-base);
-}
-
-.nav-links a:hover::after {
-  transform: scaleX(1);
+  background: rgb(12 22 32 / 6%);
 }
 
 .nav-pill {
@@ -86,10 +80,11 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: var(--blue);
+  background: var(--ink);
   color: var(--white);
+  min-height: 44px;
   padding: var(--space-sm) var(--space-lg);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
   font-size: 0.82rem;
   font-weight: 600;
   text-decoration: none;
@@ -98,7 +93,7 @@
 }
 
 .nav-cta:hover {
-  background: var(--blue-mid);
+  background: #1F2F3D;
 }
 
 .lang-switch {
@@ -128,13 +123,14 @@
 }
 
 .nav-links a[aria-current="page"] {
-  color: var(--gold);
+  color: var(--ink);
+  background: rgb(12 22 32 / 8%);
   font-weight: 700;
 }
 
 @media (width <= 768px) {
   .nav {
-    padding-inline: var(--space-md);
+    padding-inline: var(--space-md) var(--space-sm);
   }
 
   .nav-links {
@@ -144,16 +140,16 @@
   .nav-links[data-open="true"] {
     display: flex;
     position: absolute;
-    top: 64px;
+    top: calc(100% + var(--space-sm));
     left: 0;
     right: 0;
     flex-direction: column;
-    gap: var(--space-sm);
+    gap: var(--space-xs);
     padding: var(--space-md);
-    background: rgb(248 243 236 / 98%);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-    box-shadow: 0 4px 12px rgb(15 25 35 / 10%);
+    background: var(--surface-paper);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-float);
   }
 
   .nav-links[data-open="true"] .nav-mobile-cta {
@@ -161,13 +157,19 @@
     margin-top: var(--space-sm);
   }
 
+  .nav-links[data-open="true"] a {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+
   .nav-mobile-cta a {
     display: block;
     min-height: 44px;
     padding: 0.75rem 1rem;
-    border-radius: var(--radius-md);
-    background: var(--gold);
-    color: var(--ink) !important;
+    border-radius: var(--radius-full);
+    background: var(--ink);
+    color: var(--white) !important;
     font-weight: 700;
     text-align: center;
   }
@@ -175,7 +177,7 @@
   .mobile-menu-backdrop {
     display: block;
     position: fixed;
-    inset: 64px 0 0;
+    inset: 0;
     z-index: calc(var(--z-sticky) - 1);
     background: rgb(20 32 43 / 28%);
     opacity: 0;
@@ -207,8 +209,8 @@
   .mobile-menu-toggle {
     display: flex;
     position: fixed;
-    top: 14px;
-    right: var(--space-md);
+    top: 1.7rem;
+    right: 1.5rem;
     z-index: calc(var(--z-sticky) + 1);
     flex-direction: column;
     gap: 4px;
@@ -234,5 +236,21 @@
 
   .nav-cta {
     display: none;
+  }
+}
+
+/* Glass maîtrisé : fond opaque par défaut, flou seulement si supporté et transparence non réduite */
+@supports (backdrop-filter: blur(1px)) {
+  .nav {
+    background: var(--glass-bg);
+    backdrop-filter: saturate(160%) blur(var(--glass-blur));
+    border-bottom-color: var(--glass-border);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nav {
+    background: var(--surface-paper);
+    backdrop-filter: none;
   }
 }
