@@ -154,7 +154,7 @@ describe("SITE-02F : mesure d'audience unique", () => {
   it("la CSP n'est pas assouplie : seul plausible.io est autorisé en plus de 'self'", () => {
     const toml = fs.readFileSync(path.join(root, "netlify.toml"), "utf8");
     const csp = toml.match(/Content-Security-Policy = "([^"]*)"/)[1];
-    expect(csp).toContain("script-src 'self' 'unsafe-inline' https://plausible.io;");
+    expect(csp).toContain("script-src 'self' https://plausible.io;");
     expect(csp).toContain("connect-src 'self' https://plausible.io;");
     expect(csp.match(/https?:\/\/[^\s;]+/g).filter((h) => !h.includes("plausible.io"))).toEqual(["https:"].filter(() => false));
   });

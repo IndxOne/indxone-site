@@ -27,6 +27,8 @@ function requireSource(source) {
 function copyAssets(source, target) {
   for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
     if (entry.name.startsWith(".") || entry.name.endsWith(".backup")) continue;
+    // Documentation technique interne : non publiée. Les licences (ex. OFL-*.txt) restent copiées.
+    if (entry.isFile() && /^readme(\.[a-z]+)?$/i.test(entry.name)) continue;
     const from = path.join(source, entry.name);
     const to = path.join(target, entry.name);
     if (entry.isDirectory()) copyAssets(from, to);

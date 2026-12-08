@@ -47,15 +47,47 @@
   };
 
   const branchCopy = {
-    "piloter un projet SI": { title: "Votre projet", goal: "Que souhaitez-vous faire avancer ?", one: "Où en est-il aujourd’hui ?" },
-    "structurer un besoin": { title: "Votre besoin", goal: "Que souhaitez-vous clarifier ?", one: "Qu’est-ce qui pose problème aujourd’hui ?" },
-    "créer une solution numérique": { title: "Votre solution", goal: "Que souhaitez-vous créer ?", one: "À qui sera-t-elle utile ?" },
-    "automatiser un processus": { title: "Votre tâche", goal: "Quelle tâche voulez-vous alléger ?", one: "Quels outils utilisez-vous aujourd’hui ?" },
+    "piloter un projet SI": {
+      title: "Votre projet",
+      goal: "Que souhaitez-vous faire avancer ?",
+      one: "Où en est-il aujourd’hui ?",
+    },
+    "structurer un besoin": {
+      title: "Votre besoin",
+      goal: "Que souhaitez-vous clarifier ?",
+      one: "Qu’est-ce qui pose problème aujourd’hui ?",
+    },
+    "créer une solution numérique": {
+      title: "Votre solution",
+      goal: "Que souhaitez-vous créer ?",
+      one: "À qui sera-t-elle utile ?",
+    },
+    "automatiser un processus": {
+      title: "Votre tâche",
+      goal: "Quelle tâche voulez-vous alléger ?",
+      one: "Quels outils utilisez-vous aujourd’hui ?",
+    },
     "créer un site": { title: "Votre site", goal: "Quel site souhaitez-vous ?", one: "À qui s’adresse-t-il ?" },
-    "créer une application": { title: "Votre outil", goal: "Quel outil imaginez-vous ?", one: "Qui l’utilisera au quotidien ?" },
-    "présenter une activité": { title: "Votre activité", goal: "Quelle activité souhaitez-vous présenter ?", one: "Qui sont vos clients ou vos publics ?" },
-    "créer un site événementiel": { title: "Votre événement", goal: "Quel événement ou projet souhaitez-vous présenter ?", one: "Qui doit pouvoir y accéder ?" },
-    "préciser une idée": { title: "Votre idée", goal: "Quelle est votre idée, même imparfaite ?", one: "Qu’est-ce qui vous bloque pour avancer ?" },
+    "créer une application": {
+      title: "Votre outil",
+      goal: "Quel outil imaginez-vous ?",
+      one: "Qui l’utilisera au quotidien ?",
+    },
+    "présenter une activité": {
+      title: "Votre activité",
+      goal: "Quelle activité souhaitez-vous présenter ?",
+      one: "Qui sont vos clients ou vos publics ?",
+    },
+    "créer un site événementiel": {
+      title: "Votre événement",
+      goal: "Quel événement ou projet souhaitez-vous présenter ?",
+      one: "Qui doit pouvoir y accéder ?",
+    },
+    "préciser une idée": {
+      title: "Votre idée",
+      goal: "Quelle est votre idée, même imparfaite ?",
+      one: "Qu’est-ce qui vous bloque pour avancer ?",
+    },
   };
 
   const reviewIndex = steps.length - 1;
@@ -67,6 +99,10 @@
   const track = (name, props, callback) => (window.indxTrack ? window.indxTrack(name, props, callback) : false);
   const selectedType = () => projectTypeMap[projectTypeChoices.find((choice) => choice.checked)?.value || ""];
   let started = false;
+  // Dernier envoi tracé pour l'identifiant courant : { fp, outcome }.
+  //   outcome "failed"  : échec CONFIRMÉ par le serveur (aucune livraison possible) ;
+  //   outcome "unknown" : résultat ambigu (réseau, délai, 409, 5xx autre) : l'identifiant ne change jamais.
+  let attempt = null;
   // true while the draft only holds values seeded from a link (no user edit yet).
   let seeded = false;
 
@@ -76,6 +112,10 @@
     data.started_at = startedAt;
     data.submission_id = submissionId;
     data.url_seeded = seeded;
+    if (attempt) {
+      data.attempt_fp = attempt.fp;
+      data.attempt_outcome = attempt.outcome;
+    }
     // Never persist a trap value or a previous consent decision.
     delete data.company_name;
     delete data.consent;
@@ -103,7 +143,14 @@
       /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(data.submission_id)
     )
       submissionId = data.submission_id;
+    else data.attempt_fp = undefined;
 
+    if (
+      typeof data.attempt_fp === "string" &&
+      /^[0-9a-f]{1,32}$/.test(data.attempt_fp) &&
+      (data.attempt_outcome === "failed" || data.attempt_outcome === "unknown")
+    )
+      attempt = { fp: data.attempt_fp, outcome: data.attempt_outcome };
     seeded = data.url_seeded === true;
     projectTypeChoices.forEach((choice) => {
       choice.checked = choice.value === data["project-type-choice"];
@@ -141,9 +188,18 @@
     return (
       Boolean(selectedValue()) ||
       offerIntent.value !== "autre" ||
-      ["goal", "branch-one", "organization_name", "contact_role", "name", "firstname", "email", "phone", "start", "support"].some(
-        (name) => form.elements[name].value.trim()
-      )
+      [
+        "goal",
+        "branch-one",
+        "organization_name",
+        "contact_role",
+        "name",
+        "firstname",
+        "email",
+        "phone",
+        "start",
+        "support",
+      ].some((name) => form.elements[name].value.trim())
     );
   }
 
@@ -161,7 +217,8 @@
         target?.closest("label")?.querySelector("strong")?.textContent ||
         [...offerIntent.options].find((option) => option.value === link.offerValue)?.textContent ||
         "";
-      contextNote.querySelector("[data-context-text]").textContent = "Votre brouillon est conservé. Le lien proposait : " + label + ".";
+      contextNote.querySelector("[data-context-text]").textContent =
+        "Votre brouillon est conservé. Le lien proposait : " + label + ".";
       const apply = contextNote.querySelector("[data-context-apply]");
       apply.textContent = "Utiliser ce choix";
       apply.onclick = () => applyLink(link, true);
@@ -203,6 +260,40 @@
     bytes[8] = (bytes[8] & 0x3f) | 0x80;
     const hex = [...bytes].map((value) => value.toString(16).padStart(2, "0")).join("");
     return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+  }
+
+  // Empreinte du contenu envoyé (hors horodatages et identifiant), miroir de l'identité côté serveur.
+  // Non cryptographique : une collision ne peut que conserver l'identifiant (comportement sûr).
+  function fingerprint(body) {
+    const identity = JSON.stringify({
+      ...body,
+      submission_id: undefined,
+      created_at: undefined,
+      started_at: undefined,
+      consent: { accepted: body.consent.accepted },
+    });
+    let h1 = 0xdeadbeef;
+    let h2 = 0x41c6ce57;
+    for (let i = 0; i < identity.length; i++) {
+      const code = identity.charCodeAt(i);
+      h1 = Math.imul(h1 ^ code, 2654435761);
+      h2 = Math.imul(h2 ^ code, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+  }
+
+  // Message exact renvoyé par le serveur lorsque Netlify Forms a refusé l'envoi (état serveur "failed").
+  // Toute autre réponse d'échec reste considérée comme ambiguë : l'identifiant n'est alors jamais régénéré.
+  const CONFIRMED_FAILURE = "Erreur de transmission. Réessayez.";
+  const REJECTED_BEFORE_DELIVERY = [400, 403, 413, 415];
+  function classify(response, result) {
+    if (result.simulated) return "simulated";
+    if (response.ok && result.ok && !result.fallback) return "sent";
+    if (response.status === 502 && result.error === CONFIRMED_FAILURE) return "failed";
+    if (REJECTED_BEFORE_DELIVERY.includes(response.status)) return "rejected";
+    return "unknown";
   }
 
   function buildPayload() {
@@ -394,21 +485,44 @@
     submitButton.disabled = true;
     submitButton.textContent = "Envoi en cours…";
     status.textContent = "Votre demande est en cours d’envoi…";
+    let sentFp = "";
+    let sending = false;
+    let classified = false;
     try {
       const body = buildPayload();
+      sentFp = fingerprint(body);
+      // Nouvel identifiant uniquement si le dernier envoi de cet identifiant a échoué de façon CONFIRMÉE
+      // et que le contenu a changé. Jamais après un résultat ambigu ni un simple 409.
+      if (attempt && attempt.outcome === "failed" && attempt.fp !== sentFp) {
+        submissionId = createSubmissionId();
+        body.submission_id = submissionId;
+        attempt = null;
+        saveDraft();
+      }
       const payloadType = body.project_type;
+      sending = true;
       const response = await fetch("/api/submit-idee", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(body),
       });
       const result = await response.json().catch(() => ({}));
-      if (result.simulated) {
+      const outcome = classify(response, result);
+      classified = true;
+      if (outcome === "simulated") {
         showError(result.message || "Mode Preview : demande validée, aucun envoi effectué.");
         return;
       }
-      if (!response.ok || result.fallback || !result.ok)
-        throw new Error(result.error || "La demande n’a pas pu être envoyée. Vérifiez votre connexion puis réessayez.");
+      if (outcome === "failed" || outcome === "unknown") {
+        attempt = { fp: sentFp, outcome };
+        saveDraft();
+      }
+      if (outcome !== "sent") {
+        let message = result.error || "La demande n’a pas pu être envoyée. Vérifiez votre connexion puis réessayez.";
+        if (response.status === 409 && /autre demande/.test(message))
+          message += " Contactez contact@indxone.com avant un nouvel envoi.";
+        throw new Error(message);
+      }
       try {
         localStorage.removeItem(STORAGE_KEY);
       } catch {}
@@ -422,6 +536,11 @@
       if (track("Demande Envoyee", { type: payloadType }, go)) setTimeout(go, 800);
       else go();
     } catch (error) {
+      // Échec réseau après l'envoi de la requête : résultat ambigu, l'identifiant est conservé.
+      if (sending && sentFp && !classified) {
+        attempt = { fp: sentFp, outcome: "unknown" };
+        saveDraft();
+      }
       showError(error.message || "Connexion interrompue. Réessayez sans modifier votre demande.");
     } finally {
       submitting = false;
