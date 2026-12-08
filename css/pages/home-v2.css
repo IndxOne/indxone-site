@@ -396,6 +396,8 @@
 }
 
 .h2b-steps li {
+  min-width: 0;
+  overflow-wrap: anywhere;
   counter-increment: step;
   padding-top: var(--space-md);
   border-top: 1px solid var(--line-soft);
@@ -420,8 +422,20 @@
 
 #a-propos .about-inner,
 #contact .contact-cta-band,
-#contact .contact-info {
+#contact .contact-info,
+#a-propos > .section-label,
+#contact > .section-label {
   max-width: var(--wrap-max);
+  margin-inline: auto;
+}
+
+/* Contact : liens compacts alignés sur la grille, sans barres pleine largeur */
+#contact .contact-links {
+  flex-flow: row wrap;
+}
+
+#contact .contact-link {
+  width: auto;
 }
 
 #contact.contact {
@@ -455,6 +469,10 @@
     max-width: 520px;
   }
 
+}
+
+/* Méthode : 4 colonnes tant que la place le permet, puis 2 */
+@media (width <= 1000px) {
   .h2b-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
