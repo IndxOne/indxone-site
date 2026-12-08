@@ -17,7 +17,7 @@ Preuve = test automatique (A) ou constat humain (H) sur la Preview du SHA recett
 
 ## Hero et accueil
 10. (A) 320, 390, 440, 768, 1024, 1280 px : aucun défilement horizontal ; un seul CTA principal visible sans défilement ; titre ≤ 3 lignes à 320 px.
-11. (A) Conseil est le premier contenu après le hero ; le bord de Studio apparaît sans défilement à 390 × 844.
+11. (A) Conseil, puis Studio, suivent le hero ; Studio est identifiable par son panneau et le menu (ancre #studio). Pas d'exigence de visibilité sans défilement à 390 × 844 (hero + visuel principal conservé sur mobile).
 12. (A) Au plus une grille de cartes sur l'accueil ; texte total ≤ 70 % de l'actuel (caractères du `main`).
 13. (A) Contraste ≥ 4,5:1 (texte normal), ≥ 3:1 (grand texte) calculé sur états repos, survol, focus ; aucun composant conçu pour fond sombre posé sur fond clair.
 14. (A) Images : `width`/`height`, `alt` non vide, ≤ 80 Ko, ≤ 300 Ko au total ; CLS 0.

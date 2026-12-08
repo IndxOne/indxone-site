@@ -85,10 +85,11 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: var(--blue);
+  background: var(--ink);
   color: var(--white);
+  min-height: 44px;
   padding: var(--space-sm) var(--space-lg);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
   font-size: 0.82rem;
   font-weight: 600;
   text-decoration: none;
@@ -97,7 +98,7 @@
 }
 
 .nav-cta:hover {
-  background: var(--blue-mid);
+  background: #1F2F3D;
 }
 
 .lang-switch {
@@ -160,12 +161,18 @@
     margin-top: var(--space-sm);
   }
 
+  .nav-links[data-open="true"] a {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+
   .nav-mobile-cta a {
     display: block;
     min-height: 44px;
     padding: 0.75rem 1rem;
     border-radius: var(--radius-md);
-    background: var(--gold);
+    background: var(--cta-bright);
     color: var(--ink) !important;
     font-weight: 700;
     text-align: center;

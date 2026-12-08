@@ -64,6 +64,9 @@
   /* Texte secondaire sur fond sombre (≥4.5:1 sur --ink) */
   --text-on-dark: #B7C2CA;
   --text-on-dark-strong: #F7F1E8;
+  /* CTA terracotta : encre dessus (6,6:1). Jamais de texte blanc sur terracotta (3,8 à 4,1:1) */
+  --cta-bright: #EE7B55;
+  --cta-bright-hover: #F59271;
   /* Fond badge vert (blanc dessus ≥4.5:1) */
   --badge-green-bg: #3F7259;
   /* Effet glass maîtrisé : fallback opaque, flou uniquement si supporté */
