@@ -1,0 +1,66 @@
+/* SITE-02C : page Conseil. Jetons et composants : home-v2.css, variables.css (SITE-02B-UX). */
+.conseil-hero {
+  padding-bottom: var(--section-y);
+}
+
+.conseil-axes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.conseil-need,
+.conseil-result {
+  margin: 0;
+  color: var(--ink-light);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.conseil-need strong,
+.conseil-result strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--text-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.conseil-result {
+  margin-top: auto;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line-soft);
+  color: var(--ink);
+}
+
+.conseil-refs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.conseil-final .h2b-wrap {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-md);
+  text-align: center;
+}
+
+.conseil-final h2 {
+  margin: 0;
+  font-family: var(--font-secondary);
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.conseil-final p {
+  margin: 0;
+  color: var(--ink-light);
+}
+
+@media (width <= 720px) {
+  .conseil-refs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

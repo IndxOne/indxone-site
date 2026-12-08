@@ -156,7 +156,7 @@
 
 .step-day {
   font-size: 0.7rem;
-  color: var(--gold);
+  color: var(--text-accent);
   font-weight: 600;
   margin-top: 0.4rem;
 }
@@ -217,7 +217,7 @@
 
 .pb.gold {
   background: var(--gold-lighter);
-  color: var(--gold);
+  color: var(--text-accent);
 }
 
 .pb.blue {

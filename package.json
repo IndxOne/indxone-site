@@ -8,10 +8,10 @@
   "homepage": "https://indxone.com",
   "repository": {
     "type": "git",
-    "url": "https://gitlab.com/indxone-group/indxone-site.git"
+    "url": "https://github.com/IndxOne/indxone-site.git"
   },
   "bugs": {
-    "url": "https://gitlab.com/indxone-group/indxone-site/-/issues"
+    "url": "https://github.com/IndxOne/indxone-site/issues"
   },
   "keywords": [
     "consultant",

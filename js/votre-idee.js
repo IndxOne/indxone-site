@@ -17,24 +17,45 @@
     "structurer un besoin": "besoin",
     "créer une solution numérique": "solution",
     "automatiser un processus": "processus",
+    "créer un site": "site",
+    "créer une application": "application",
+    "présenter une activité": "activite",
+    "créer un site événementiel": "mariage",
+    "préciser une idée": "idee_floue",
   };
+  // Closed list of ?type= values. "collectivite" is a historical alias, kept as is.
   const queryTypeMap = {
     pilotage: "piloter un projet SI",
     besoin: "structurer un besoin",
     solution: "créer une solution numérique",
     processus: "automatiser un processus",
     collectivite: "créer une solution numérique",
+    site: "créer un site",
+    application: "créer une application",
+    activite: "présenter une activité",
+    mariage: "créer un site événementiel",
+    idee_floue: "préciser une idée",
   };
+  const COLLECTIVITE_GOAL = "Un site officiel clair pour notre collectivité.";
+  const moreButton = form.querySelector(".idea-more");
+  const moreGrid = form.querySelector("#idea-more-choices");
+  const contextNote = form.querySelector("#idea-context-note");
+  const goalLabel = form.querySelector("[data-goal-label]");
   const branch = {
     title: form.querySelector("[data-branch-title]"),
     oneLabel: form.querySelector("[data-branch-one-label]"),
   };
 
   const branchCopy = {
-    "piloter un projet SI": { title: "Votre projet", one: "Où en est-il aujourd’hui ?" },
-    "structurer un besoin": { title: "Votre besoin", one: "Qu’est-ce qui pose problème aujourd’hui ?" },
-    "créer une solution numérique": { title: "Votre solution", one: "À qui sera-t-elle utile ?" },
-    "automatiser un processus": { title: "Votre tâche", one: "Quels outils utilisez-vous aujourd’hui ?" },
+    "piloter un projet SI": { title: "Votre projet", goal: "Que souhaitez-vous faire avancer ?", one: "Où en est-il aujourd’hui ?" },
+    "structurer un besoin": { title: "Votre besoin", goal: "Que souhaitez-vous clarifier ?", one: "Qu’est-ce qui pose problème aujourd’hui ?" },
+    "créer une solution numérique": { title: "Votre solution", goal: "Que souhaitez-vous créer ?", one: "À qui sera-t-elle utile ?" },
+    "automatiser un processus": { title: "Votre tâche", goal: "Quelle tâche voulez-vous alléger ?", one: "Quels outils utilisez-vous aujourd’hui ?" },
+    "créer un site": { title: "Votre site", goal: "Quel site souhaitez-vous ?", one: "À qui s’adresse-t-il ?" },
+    "créer une application": { title: "Votre outil", goal: "Quel outil imaginez-vous ?", one: "Qui l’utilisera au quotidien ?" },
+    "présenter une activité": { title: "Votre activité", goal: "Quelle activité souhaitez-vous présenter ?", one: "Qui sont vos clients ou vos publics ?" },
+    "créer un site événementiel": { title: "Votre événement", goal: "Quel événement ou projet souhaitez-vous présenter ?", one: "Qui doit pouvoir y accéder ?" },
+    "préciser une idée": { title: "Votre idée", goal: "Quelle est votre idée, même imparfaite ?", one: "Qu’est-ce qui vous bloque pour avancer ?" },
   };
 
   const reviewIndex = steps.length - 1;
@@ -43,12 +64,18 @@
   let startedAt = new Date().toISOString();
   let submissionId = createSubmissionId();
   let submitting = false;
+  const track = (name, props, callback) => (window.indxTrack ? window.indxTrack(name, props, callback) : false);
+  const selectedType = () => projectTypeMap[projectTypeChoices.find((choice) => choice.checked)?.value || ""];
+  let started = false;
+  // true while the draft only holds values seeded from a link (no user edit yet).
+  let seeded = false;
 
   function saveDraft() {
     const data = Object.fromEntries(new FormData(form).entries());
     data["project-type-choice"] = projectTypeChoices.find((choice) => choice.checked)?.value || "";
     data.started_at = startedAt;
     data.submission_id = submissionId;
+    data.url_seeded = seeded;
     // Never persist a trap value or a previous consent decision.
     delete data.company_name;
     delete data.consent;
@@ -77,6 +104,7 @@
     )
       submissionId = data.submission_id;
 
+    seeded = data.url_seeded === true;
     projectTypeChoices.forEach((choice) => {
       choice.checked = choice.value === data["project-type-choice"];
     });
@@ -96,22 +124,76 @@
     syncBranch();
   }
 
-  function applyQueryType() {
+  function readLink() {
     const params = new URLSearchParams(window.location.search);
-    const type = params.get("type");
-    const offer = params.get("offre");
-    if (allowedOffers.includes(offer)) offerIntent.value = offer;
-    else if (type === "collectivite") offerIntent.value = "collectivites";
-    const choiceValue = queryTypeMap[type];
-    const choice = projectTypeChoices.find((candidate) => candidate.value === choiceValue);
-    if (!choice) return;
-    choice.checked = true;
-    syncBranch();
-    if (type === "collectivite") {
-      form.elements.goal.value = "Un site officiel clair pour notre collectivité.";
+    const type = params.get("type") || "";
+    const offer = params.get("offre") || "";
+    const choice = Object.hasOwn(queryTypeMap, type) ? queryTypeMap[type] : "";
+    let offerValue = "";
+    if (allowedOffers.includes(offer)) offerValue = offer;
+    else if (type === "collectivite") offerValue = "collectivites";
+    return { type, choice, offerValue };
+  }
+
+  const selectedValue = () => projectTypeChoices.find((choice) => choice.checked)?.value || "";
+
+  function hasUserContent() {
+    return (
+      Boolean(selectedValue()) ||
+      offerIntent.value !== "autre" ||
+      ["goal", "branch-one", "organization_name", "contact_role", "name", "firstname", "email", "phone", "start", "support"].some(
+        (name) => form.elements[name].value.trim()
+      )
+    );
+  }
+
+  // Link values never overwrite a user draft silently: on conflict the draft is kept
+  // and the visitor chooses explicitly. A draft holding only link values is replaced.
+  function applyLink(link, force) {
+    if (!link.choice && !link.offerValue) return;
+    const current = selectedValue();
+    const conflict =
+      (link.choice && current && current !== link.choice) ||
+      (link.offerValue && offerIntent.value !== "autre" && offerIntent.value !== link.offerValue);
+    if (conflict && hasUserContent() && !seeded && !force) {
+      const target = projectTypeChoices.find((choice) => choice.value === link.choice);
+      const label =
+        target?.closest("label")?.querySelector("strong")?.textContent ||
+        [...offerIntent.options].find((option) => option.value === link.offerValue)?.textContent ||
+        "";
+      contextNote.querySelector("[data-context-text]").textContent = "Votre brouillon est conservé. Le lien proposait : " + label + ".";
+      const apply = contextNote.querySelector("[data-context-apply]");
+      apply.textContent = "Utiliser ce choix";
+      apply.onclick = () => applyLink(link, true);
+      contextNote.hidden = false;
+      return;
+    }
+    const wasEmpty = !hasUserContent() || seeded;
+    if (seeded) {
+      // Values left by a previous link are not user choices: start from defaults.
+      offerIntent.value = "autre";
+      if (form.elements.goal.value === COLLECTIVITE_GOAL) {
+        form.elements.goal.value = "";
+        form.elements.audience.value = "";
+      }
+    }
+    const target = projectTypeChoices.find((choice) => choice.value === link.choice);
+    if (target) target.checked = true;
+    if (link.offerValue) offerIntent.value = link.offerValue;
+    if (link.type === "collectivite" && !form.elements.goal.value.trim() && !form.elements.audience.value.trim()) {
+      form.elements.goal.value = COLLECTIVITE_GOAL;
       form.elements.audience.value = "Habitants, élus et services municipaux";
     }
+    if (wasEmpty) seeded = true;
+    contextNote.hidden = true;
+    syncBranch();
     saveDraft();
+  }
+
+  function setMore(open) {
+    moreGrid.hidden = !open;
+    moreButton.setAttribute("aria-expanded", String(open));
+    moreButton.textContent = open ? "Masquer les autres situations" : "Mon besoin est autre chose";
   }
 
   function createSubmissionId() {
@@ -171,7 +253,9 @@
     projectTypeInput.value = selected;
     const copy = branchCopy[selected] || branchCopy["structurer un besoin"];
     branch.title.textContent = copy.title;
-    branch.oneLabel.textContent = copy.one;
+    branch.oneLabel.textContent = copy.one + " (facultatif)";
+    goalLabel.textContent = copy.goal + " *";
+    if (moreGrid.contains(projectTypeChoices.find((choice) => choice.checked) || null)) setMore(true);
   }
 
   function showError(message, focusElement) {
@@ -257,20 +341,32 @@
     heading?.focus?.({ preventScroll: true });
   }
 
+  moreButton.addEventListener("click", () => setMore(moreGrid.hidden));
   projectTypeChoices.forEach((choice) =>
     choice.addEventListener("change", () => {
+      contextNote.hidden = true;
       syncBranch();
-      saveDraft();
     })
   );
-  form.addEventListener("input", saveDraft);
-  form.addEventListener("change", saveDraft);
+  const onUserEdit = () => {
+    seeded = false;
+    saveDraft();
+  };
+  form.addEventListener("input", onUserEdit);
+  form.addEventListener("change", onUserEdit);
 
   form.querySelectorAll(".idea-next").forEach((button) => {
     button.addEventListener("click", () => {
       if (!validateStep(currentStep)) return;
       syncBranch();
-      if (currentStep === contactIndex) renderSummary();
+      if (currentStep === 0 && !started) {
+        started = true;
+        track("Parcours Demarre", { type: selectedType() });
+      }
+      if (currentStep === contactIndex) {
+        renderSummary();
+        track("Recapitulatif Atteint", { type: selectedType() });
+      }
       showStep(Math.min(reviewIndex, currentStep + 1));
     });
   });
@@ -298,10 +394,12 @@
     submitButton.textContent = "Envoi en cours…";
     status.textContent = "Votre demande est en cours d’envoi…";
     try {
+      const body = buildPayload();
+      const payloadType = body.project_type;
       const response = await fetch("/api/submit-idee", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(buildPayload()),
+        body: JSON.stringify(body),
       });
       const result = await response.json().catch(() => ({}));
       if (result.simulated) {
@@ -313,7 +411,15 @@
       try {
         localStorage.removeItem(STORAGE_KEY);
       } catch {}
-      window.location.assign("/merci/");
+      // Conversion : uniquement après confirmation réelle (jamais en simulation).
+      let moved = false;
+      const go = () => {
+        if (moved) return;
+        moved = true;
+        window.location.assign("/merci/");
+      };
+      if (track("Demande Envoyee", { type: payloadType }, go)) setTimeout(go, 800);
+      else go();
     } catch (error) {
       showError(error.message || "Connexion interrompue. Réessayez sans modifier votre demande.");
     } finally {
@@ -325,7 +431,7 @@
 
   restoreDraft();
   saveDraft();
-  applyQueryType();
+  applyLink(readLink(), false);
   syncBranch();
   showStep(0);
 })();

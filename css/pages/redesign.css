@@ -1,10 +1,4 @@
 /* Homepage redesign: fewer surfaces, clearer reading order, stronger actions. */
-.nav {
-  background: var(--white);
-  border-bottom: 1px solid var(--border);
-  box-shadow: none;
-}
-
 .nav-links a,
 .nav-logo {
   color: var(--ink);
