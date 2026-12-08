@@ -59,6 +59,7 @@ Total indicatif : 11 jours de travail. Chemin critique : 02A, 02B, 02E, 02G.
 
 **02G**
 - 0 débordement horizontal sur chaque page de `sitemap.xml` à 320, 375, 390, 768, 1280 et 1440 px.
+- Harmonisation du pied de page (reportée de SITE-INT-01, constat R3) : le contenu du footer (`css/components/footer.css`, `max-width: 960px` aux lignes 12 et 65) s'aligne sur `--wrap-max` (1080 px), sur toutes les pages. Mesure de départ : retrait de 60 px par côté à 1280 px ; test de géométrie associé.
 - Lighthouse mobile sur chaque page : accessibilité ≥ 98, bonnes pratiques = 100, SEO = 100, performance ≥ 90 (accueil ≥ 95).
 - Navigation clavier : indicateur de focus visible sur 100 % des arrêts, lien d'évitement fonctionnel, cibles tactiles ≥ 44 px à 390 px.
 - `prefers-reduced-motion` respecté ; aucune erreur console sur Production et Preview.

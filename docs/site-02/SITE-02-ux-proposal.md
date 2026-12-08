@@ -1,5 +1,7 @@
 # SITE-02 — Proposition d'architecture commerciale et d'expérience utilisateur
 
+> **OBSOLÈTE EN PARTIE (SITE-INT-01-DOC, 2026-12-08).** Ce document est une proposition de préparation, antérieure à SITE-02B. Il est conservé comme historique. En cas de contradiction, les décisions de [SITE-02B-ux-proposal.md](SITE-02B-ux-proposal.md), de [SITE-02B-UX-tokens.md](SITE-02B-UX-tokens.md), de [SITE-02B-captures.md](SITE-02B-captures.md) et de SITE-02B-FINAL (PR #34, SHA `366859e`) prévalent. Écarts connus : aucune « preuve chiffrée » affichée (« 30+ projets menés » et « 5 ans de pilotage » retirés) ; aucun bloc « disponibilité », prix ni TJM public sur l'accueil (D7) ; direction artistique claire « Accueil lumineux » définitivement retenue.
+
 Date : 2026-12-07. Statut : **proposition, aucune implémentation**. Base factuelle : SITE-01 ([audit](../gates/SITE-01-audit-report.md), [éléments réutilisables](../gates/SITE-01-reusable-assets.md)).
 
 ## 1. Principe
